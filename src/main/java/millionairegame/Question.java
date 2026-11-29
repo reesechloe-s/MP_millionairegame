@@ -1,4 +1,58 @@
 package millionairegame;
 
 public class Question {
+    private final String questionText;
+    private final String[] choices;
+    private final int correctAnsIndex;
+
+    /**
+     *
+     * @param questionText the trivia question, cannot be empty
+     * @param choices - array of exactly 4 answer options corresponding to A, B, C, D
+     * @param correctAnsIndex - zero-based index of the correct answer (0 for A, and so on)
+     *
+     */
+    public Question(String questionText, String[] choices, int correctAnsIndex) {
+        if (questionText == null || questionText.isBlank()) {
+            throw new IllegalArgumentException("Question cannot be null blank.");
+        }
+        if (choices == null || choices.length != 4) {
+            throw new IllegalArgumentException("Choices array must contain exactly 4 options.");
+        }
+        for (String choice: choices) {
+            if (choice == null || choice.isBlank()){
+                throw new IllegalArgumentException("Individual answer choices cannot be null or blank.");
+            }
+        }
+        if (correctAnsIndex < 0 || correctAnsIndex > 3) {
+            throw new IllegalArgumentException("Correct ans index must be between 0 and 3");
+        }
+
+        this.questionText = questionText;
+        this.choices = choices;
+        this.correctAnsIndex = correctAnsIndex;
+    }
+
+
+    public String getQuestionText() {
+        return questionText;
+    }
+    public String[] getChoices(){
+        return choices;
+    }
+    public int getCorrectAnsIndex(){
+        return correctAnsIndex;
+    }
+
+    public String getCorrectAns(){
+        return choices[correctAnsIndex];
+    }
+
+    public boolean isCorrect(int selectedIndex){
+        return selectedIndex == correctAnsIndex;
+    }
+
+    // The fields are private final with only getters to make the questions immutable.
+    // Neither the controller can overwrite the question, choices, or right answers during the game
+    // So setters aren't needed.
 }
