@@ -64,7 +64,7 @@ public class GameLogic {
         }
         return PRIZE_LADDER[currentQuestionIndex - 1];
     }
-
+    //helper function so its easier to get the top prize
     public int getTopPrize() {
         return PRIZE_LADDER[14];
     }
