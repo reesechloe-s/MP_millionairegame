@@ -31,4 +31,41 @@ public class GameLogic {
     public void replaceCurrentQuestion(Question newQuestion) {
         questions.set(currentQuestionIndex, newQuestion);
     }
+
+    public List<Question> getBackupQuestions() {
+        return backupQuestions;
+    }
+
+    public boolean hasNextQuestion() {
+        return currentQuestionIndex < questions.size() - 1;
+    }
+
+    public void advanceToNextQuestion() {
+        if (hasNextQuestion()) {
+            currentQuestionIndex++;
+        }
+
+    }
+
+    public int getSafePrize() {
+        if (currentQuestionIndex < 5) {
+            return 0;
+        }
+        else if (currentQuestionIndex < 10) {
+            return 1000;
+        } else {
+            return 32000;
+        }
+    }
+
+    public int getCurrentPrize() {
+        if (currentQuestionIndex == 0) {
+            return 0;
+        }
+        return PRIZE_LADDER[currentQuestionIndex - 1];
+    }
+
+    public int getTopPrize() {
+        return PRIZE_LADDER[14];
+    }
 }
