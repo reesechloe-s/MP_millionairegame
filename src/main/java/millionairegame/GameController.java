@@ -129,7 +129,10 @@ public class GameController {
 
     @FXML public void phoneAFriend() {
         try {
-            String hint = lifelineService.usePhoneAFriend(gameLogic.getCurrentQuestion());
+            String hint = lifelineService.usePhoneAFriend(
+                    gameLogic.getCurrentQuestion(),
+                    gameLogic.getCurrentQuestionIndex()
+            );
             lifelineResultLabel.setText(hint);
             phoneAFriendButton.setDisable(true); // so that they cannot use the button again
         } catch (LifelineAlreadyUsedException e) {
@@ -139,7 +142,10 @@ public class GameController {
 
     @FXML public void askTheAudience() {
         try {
-            String stats = lifelineService.useAskTheAudience(gameLogic.getCurrentQuestion());
+            String stats = lifelineService.useAskTheAudience(
+                    gameLogic.getCurrentQuestion(),
+                    gameLogic.getCurrentQuestionIndex()
+            );
             lifelineResultLabel.setText(stats);
             asktheAudienceButton.setDisable(true);
         } catch (LifelineAlreadyUsedException e) {

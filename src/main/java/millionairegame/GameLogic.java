@@ -1,5 +1,6 @@
 package millionairegame;
 import java.util.List;
+import java.util.ArrayList;
 
 public class GameLogic {
     private List<Question> questions;
@@ -10,7 +11,7 @@ public class GameLogic {
                                               64000, 125000, 250000, 500000, 1000000};
 
     public GameLogic() throws InvalidQuestionException { //constructor
-        this.questions = QuestionBank.loadQuestions();
+        this.questions = new ArrayList<>(QuestionBank.loadQuestions());
         this.currentQuestionIndex = 0;
         this.backupQuestions = QuestionBank.loadBackupQuestions();
     }
