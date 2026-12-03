@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="millionairegame.GameController">
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER_LEFT">
@@ -19,9 +18,10 @@
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </padding>
          <children>
-            <Button fx:id="fiftyfiftyButton" mnemonicParsing="false" onAction="#FiftyFifty" text="50:50" />
-            <Button fx:id="phoneAFriendButton" mnemonicParsing="false" onAction="#phoneAFriend" text="Phone a Friend" />
-            <Button fx:id="asktheAudienceButton" mnemonicParsing="false" onAction="#askTheAudience" text="Ask the Audience" />
+            <Button fx:id="fiftyfiftyButton" mnemonicParsing="false" onAction="#useFiftyFifty" text="50:50" />
+            <Button fx:id="phoneAFriendButton" mnemonicParsing="false" onAction="#usePhoneAFriend" text="Phone a Friend" />
+            <Button fx:id="asktheAudienceButton" mnemonicParsing="false" onAction="#useAskTheAudience" text="Ask the Audience" />
+            <Button mnemonicParsing="false" onAction="#useSwitchTheQuestion" text="Switch Question" />
             <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
             <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" text="Play Again" />
          </children>
@@ -57,21 +57,21 @@
    <right>
        <VBox fx:id="prizeLadderBox" alignment="CENTER_LEFT" prefWidth="200.0" spacing="4.0">
            <children>
-               <Label text="15   $ 1,000,000" textFill="#FFFFFF" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="14   $ 500,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="13   $ 250,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="12   $ 125,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="11   $ 64,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="10   $ 32,000" textFill="#FFFFFF" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="9     $ 16,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="8     $ 8,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="7     $ 4,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="6     $ 2,000" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="5     $ 1,000" textFill="#FFFFFF" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="4     $ 500" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="3     $ 300" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="2     $ 200" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-               <Label text="1     $ 100" textFill="#F5A623" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="15   $ 1,000,000" textFill="#FFFFFF" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="14   $ 500,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="13   $ 250,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="12   $ 125,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="11   $ 64,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="10   $ 32,000" textFill="#FFFFFF" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="9     $ 16,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="8     $ 8,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="7     $ 4,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="6     $ 2,000" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="5     $ 1,000" textFill="#FFFFFF" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="4     $ 500" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="3     $ 300" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="2     $ 200" textFill="#F5A623" />
+               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="1     $ 100" textFill="#F5A623" />
            </children>
        </VBox>
    </right>

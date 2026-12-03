@@ -14,7 +14,7 @@ public class Question {
      */
     public Question(String questionText, String[] choices, int correctAnsIndex) {
         if (questionText == null || questionText.isBlank()) {
-            throw new IllegalArgumentException("Question cannot be null blank.");
+            throw new IllegalArgumentException("Question text cannot be null or blank.");
         }
         if (choices == null || choices.length != 4) {
             throw new IllegalArgumentException("Choices array must contain exactly 4 options.");
@@ -29,7 +29,7 @@ public class Question {
         }
 
         this.questionText = questionText;
-        this.choices = choices;
+        this.choices = choices.clone(); // copy, so changing the caller's array later can't change the question
         this.correctAnsIndex = correctAnsIndex;
     }
 
@@ -38,7 +38,7 @@ public class Question {
         return questionText;
     }
     public String[] getChoices(){
-        return choices;
+        return choices.clone(); // copy, so callers can't change the question's choices
     }
     public int getCorrectAnsIndex(){
         return correctAnsIndex;

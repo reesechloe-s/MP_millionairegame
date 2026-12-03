@@ -8,7 +8,7 @@ public class QuestionBank {
     /**
      * Bank of 15 trivia questions ordered by increasing difficulty, from Q1 (easiest) to Q15 (the million peso question)
      *
-     * @return unmodifiable list of 15 questions and 3 backup questions for the switchQuestion lifeline
+     * @return unmodifiable list of the 15 main questions, ordered from easiest (Q1) to hardest (Q15)
      * @throws InvalidQuestionException if the question bank fails validation
      */
     public static List<Question> loadQuestions() throws InvalidQuestionException {
@@ -34,6 +34,7 @@ public class QuestionBank {
             questions.add(new Question("Which Philippine island province is famous for the Philippine tarsier?",
                     new String[]{"Cebu", "Bohol", "Palawan", "Siquijor"}, 1));
 
+            // Q6
             questions.add(new Question("Which data structure follows the Last-In, First-Out (LIFO) principle?",
                     new String[]{"Arrays", "Queue", "Graph", "Stack"}, 3));
 
@@ -80,18 +81,25 @@ public class QuestionBank {
         return Collections.unmodifiableList(questions);
     }
 
+    /**
+     * Loads the 3 backup questions for the Switch the Question lifeline, one per difficulty tier:
+     * index 0 = easy (Q1 - Q5), index 1 = medium (Q6 - Q10), index 2 = hard (Q11 - Q15).
+     *
+     * @return unmodifiable list of 3 backup questions
+     * @throws InvalidQuestionException if the backup questions fail validation
+     */
     public static List<Question> loadBackupQuestions() throws InvalidQuestionException {
         List<Question> backupQuestions = new ArrayList<>();
         try {
-            // Backup for easy round (Q1 - 5)
+            // Backup for easy round (Q1 - 5) - tier 0
             backupQuestions.add(new Question("When is Bonifacio Day celebrated?",
                     new String[]{"Dec 30", "Nov 30", "Sept 30", "Oct 30"}, 1));
 
-            // Backup for medium round (Q6 - 10)
+            // Backup for medium round (Q6 - 10) - tier 1
             backupQuestions.add(new Question("Which is the default access modifier in Java?",
                     new String[]{"private", "public", "protected", "package private"}, 3));
 
-            // Backup for hard round (Q11 - 15)
+            // Backup for hard round (Q11 - 15) - tier 2
             backupQuestions.add(new Question("By default, which TCP/UDP port does Microsoft's Remote Desktop Protocol (RDP) listen on for incoming remote graphical sessions?",
                     new String[]{"Port 22", "Port 445", "Port 3389", "Port 5900"}, 2));
         } catch (IllegalArgumentException e) {
