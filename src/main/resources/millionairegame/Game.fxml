@@ -10,6 +10,8 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="millionairegame.GameController">
    <top>
@@ -55,23 +57,23 @@
       </VBox>
    </center>
    <right>
-       <VBox fx:id="prizeLadderBox" alignment="CENTER_LEFT" prefWidth="200.0" spacing="4.0">
+       <VBox fx:id="prizeLadderBox" alignment="CENTER_LEFT" prefWidth="200.0" spacing="4.0" styleClass="prize-ladder">
            <children>
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="15   $ 1,000,000" textFill="#FFFFFF" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="14   $ 500,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="13   $ 250,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="12   $ 125,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="11   $ 64,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="10   $ 32,000" textFill="#FFFFFF" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="9     $ 16,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="8     $ 8,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="7     $ 4,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="6     $ 2,000" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="5     $ 1,000" textFill="#FFFFFF" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="4     $ 500" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="3     $ 300" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="2     $ 200" textFill="#F5A623" />
-               <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="1     $ 100" textFill="#F5A623" />
+               <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="15" /><Label styleClass="q-amount" text="₱ 1,000,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="14" /><Label styleClass="q-amount" text="₱ 500,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="13" /><Label styleClass="q-amount" text="₱ 250,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="12" /><Label styleClass="q-amount" text="₱ 125,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="11" /><Label styleClass="q-amount" text="₱ 64,000" /></HBox>
+               <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="10" /><Label styleClass="q-amount" text="₱ 32,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="9" /><Label styleClass="q-amount" text="₱ 16,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="8" /><Label styleClass="q-amount" text="₱ 8,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="7" /><Label styleClass="q-amount" text="₱ 4,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="6" /><Label styleClass="q-amount" text="₱ 2,000" /></HBox>
+               <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="5" /><Label styleClass="q-amount" text="₱ 1,000" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="4" /><Label styleClass="q-amount" text="₱ 500" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="3" /><Label styleClass="q-amount" text="₱ 300" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="2" /><Label styleClass="q-amount" text="₱ 200" /></HBox>
+               <HBox styleClass="prize-row"><Label styleClass="q-num" text="1" /><Label styleClass="q-amount" text="₱ 100" /></HBox>
            </children>
        </VBox>
    </right>
