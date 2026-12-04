@@ -58,18 +58,16 @@ public class GameController {
             answerButtons[i].setText(letters[i] + choices[i]); // display choices on the answer buttons
             answerButtons[i].setVisible(true); //show buttons on screen
             answerButtons[i].setDisable(false); //button can be clicked
-            answerButtons[i].setStyle("");
+            answerButtons[i].getStyleClass().removeAll("correct", "wrong", "locked");
         }
 
-        //highlight row like that in irl who wants to be a millionaire
         int prizeLadderIndex = 14 - gameLogic.getCurrentQuestionIndex();
         for (int i = 0; i < prizeLadderBox.getChildren().size(); i++) { //as long as still smaller than prize ladder
+            var row = prizeLadderBox.getChildren().get(i);
+            row.getStyleClass().remove("active-prize-row");
             if (i == prizeLadderIndex) {
-                prizeLadderBox.getChildren().get(i).setStyle("-fx-background-color: #F5A623; -fx-text-fill: black; -fx-font-weight: bold;"); //highlight
-            } else {
-                prizeLadderBox.getChildren().get(i).setStyle("-fx-font-weight: normal; -fx-font-size: 12px;");
+                row.getStyleClass().add("active-prize-row");
             }
-
         }
     }
 
@@ -83,10 +81,10 @@ public class GameController {
 
         boolean isRight = gameLogic.checkAnswer(chosenIndex);
         if (isRight) {
-            answerButtons[chosenIndex].setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;");
+            answerButtons[chosenIndex].getStyleClass().add("correct");
         } else {
-            answerButtons[chosenIndex].setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;");
-            answerButtons[gameLogic.getCurrentQuestion().getCorrectAnsIndex()].setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;");
+            answerButtons[chosenIndex].getStyleClass().add("wrong");
+            answerButtons[gameLogic.getCurrentQuestion().getCorrectAnsIndex()].getStyleClass().add("correct");
         }
 
         //create a pause transition so it doesn't run all at once
@@ -182,14 +180,8 @@ public class GameController {
     //load ending screen
     private void endGame(boolean isWinner, int finalPrize) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("End.fxml"));
-            Parent root = loader.load();
-
-            EndController endController = loader.getController();
+            EndController endController = Main.switchScene("End.fxml");
             endController.setResults(isWinner, finalPrize);
-
-            Stage stage = (Stage) questionLabel.getScene().getWindow();
-            stage.setScene(new Scene(root));
         } catch (IOException e) {
             e.printStackTrace();
         }
