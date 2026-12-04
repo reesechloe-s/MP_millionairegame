@@ -1,10 +1,12 @@
 package millionairegame;
 
+import javafx.animation.FadeTransition;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 
@@ -31,7 +33,15 @@ public class Main extends Application {
     public static <T> T switchScene(String fxmlFile) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlFile));
         Parent root = fxmlLoader.load();
+
+        // fade transition
+        root.setOpacity(0.0);
         primaryStage.getScene().setRoot(root);
+
+        FadeTransition fadeTransition = new FadeTransition(Duration.millis(275), root);
+        fadeTransition.setFromValue(0.0);
+        fadeTransition.setToValue(1.0);
+        fadeTransition.play();
         return fxmlLoader.getController();
     }
 }
