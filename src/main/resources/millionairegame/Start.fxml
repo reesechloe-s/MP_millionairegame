@@ -13,11 +13,11 @@
          <image>
             <Image url="@graphics/logo.png" />
          </image></ImageView>
-      <Label fx:id="titleLabel" text="Who Wants to Be a Millionaire?" />
+      <Label fx:id="titleLabel" styleClass="title-label" text="Who Wants to Be a Millionaire?" />
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <Button fx:id="startButton" mnemonicParsing="false" onAction="#startGame" prefHeight="40.0" prefWidth="160.0" text="Start Game" />
-            <Button fx:id="howToPlayButton" mnemonicParsing="false" onAction="#howToPlay" prefHeight="40.0" prefWidth="160.0" text="How to Play" />
+            <Button fx:id="startButton" mnemonicParsing="false" onAction="#startGame" prefHeight="40.0" prefWidth="160.0" styleClass="menu-btn" text="Start Game" />
+            <Button fx:id="howToPlayButton" mnemonicParsing="false" onAction="#howToPlay" prefHeight="40.0" prefWidth="160.0" styleClass="menu-btn" text="How to Play" />
          </children>
       </HBox>
    </children>

@@ -57,17 +57,17 @@
     <right>
         <VBox fx:id="prizeLadderBox" alignment="CENTER_LEFT" prefWidth="235.0" spacing="3.0" styleClass="prize-ladder">
             <children>
-                <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="15" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 1,000,000" /></HBox>
+                <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="15" /><Label styleClass="diamond" text="" /><Label styleClass="safe-row" stylesheets="@style.css" text="₱ 1,000,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="14" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 500,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="13" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 250,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="12" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 125,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="11" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 64,000" /></HBox>
-                <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="10" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 32,000" /></HBox>
+                <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="10" /><Label styleClass="diamond" text="" /><Label styleClass="safe-row" text="₱ 32,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="9" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 16,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="8" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 8,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="7" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 4,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="6" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 2,000" /></HBox>
-                <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="5" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 1,000" /></HBox>
+                <HBox styleClass="prize-row safe-row"><Label styleClass="q-num" text="5" /><Label styleClass="diamond" text="" /><Label styleClass="safe-row" text="₱ 1,000" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="4" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 500" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="3" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 300" /></HBox>
                 <HBox styleClass="prize-row"><Label styleClass="q-num" text="2" /><Label styleClass="diamond" text="" /><Label styleClass="q-amount" text="₱ 200" /></HBox>

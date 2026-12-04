@@ -12,7 +12,17 @@
     -fx-background-color: linear-gradient(to bottom, #16377a 0%, #0c1a47 50%, #060b24 100%);
 }
 
-.lifeline-btn, .play-again-btn {
+.title-label {
+    -fx-font-family: "Copperplate Gothic Bold", "Copperplate Gothic", "Segoe UI", sans-serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 8, 0.3, 0, 3);
+}
+
+.menu-btn, .lifeline-btn, .play-again-btn {
     -fx-background-color:
             linear-gradient(to bottom, #6aa3e8, #2d5599),
             linear-gradient(to bottom, #142859, #070f2b);
@@ -26,11 +36,18 @@
     -fx-cursor: hand;
 }
 
-.lifeline-btn:hover, .play-again-btn:hover {
+.menu-btn {
+    -fx-font-size: 15px;
+    -fx-padding: 12 28 12 28;
+    -fx-min-width: 170px;
+}
+
+.menu-btn:hover, .lifeline-btn:hover, .play-again-btn:hover {
     -fx-background-color:
             linear-gradient(to bottom, #ffe066, #d97706),
             linear-gradient(to bottom, #1d397a, #0b1740);
     -fx-background-insets: 0, 2;
+    -fx-text-fill: #FFE680;
 }
 
 .lifeline-btn:disabled {
@@ -45,7 +62,6 @@
     -fx-min-height: 24px;
 }
 
-/* Pointed Charcoal Lozenge with Steel-Blue Border (Question Box) -> Conduit ITC */
 .question-label {
     -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
     -fx-font-size: 21px;
@@ -61,7 +77,6 @@
     -fx-shape: "M 28 0 L 572 0 L 600 43 L 572 86 L 28 86 L 0 43 Z";
 }
 
-/* Pointed Charcoal Lozenge with Steel-Blue Border (A, B, C, D Buttons) -> Conduit ITC */
 .answer-btn {
     -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
     -fx-font-size: 17px;
