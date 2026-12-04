@@ -1,0 +1,161 @@
+@font-face {
+    font-family: "Copperplate Gothic Bold";
+    src: url("fonts/copperplategothic-bold.ttf");
+}
+
+@font-face {
+    font-family: "Conduit ITC";
+    src: url("fonts/conduit-itc-regular.otf");
+}
+
+.game-root {
+    -fx-background-color: linear-gradient(to bottom, #16377a 0%, #0c1a47 50%, #060b24 100%);
+}
+
+.title-label {
+    -fx-font-family: "Copperplate Gothic Bold", "Copperplate Gothic", "Segoe UI", sans-serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 8, 0.3, 0, 3);
+}
+
+.menu-btn, .lifeline-btn, .play-again-btn {
+    -fx-background-color:
+            linear-gradient(to bottom, #6aa3e8, #2d5599),
+            linear-gradient(to bottom, #142859, #070f2b);
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 50;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Copperplate Gothic Bold", "Copperplate Gothic", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.menu-btn {
+    -fx-font-size: 15px;
+    -fx-padding: 12 28 12 28;
+    -fx-min-width: 170px;
+}
+
+.menu-btn:hover, .lifeline-btn:hover, .play-again-btn:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, #ffe066, #d97706),
+            linear-gradient(to bottom, #1d397a, #0b1740);
+    -fx-background-insets: 0, 2;
+    -fx-text-fill: #FFE680;
+}
+
+.lifeline-btn:disabled {
+    -fx-opacity: 0.38;
+}
+
+.lifeline-result-label {
+    -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-text-fill: #FFD24C;
+    -fx-alignment: CENTER;
+    -fx-min-height: 24px;
+}
+
+.question-label {
+    -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
+    -fx-font-size: 21px;
+    -fx-text-fill: #F0F4FA;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-min-height: 86px;
+    -fx-padding: 18 44 18 44;
+    -fx-background-color:
+            linear-gradient(to bottom, #8ab0e6, #4b74b8),
+            linear-gradient(to bottom, #232329, #151519);
+    -fx-background-insets: 0, 2.5;
+    -fx-shape: "M 28 0 L 572 0 L 600 43 L 572 86 L 28 86 L 0 43 Z";
+}
+
+.answer-btn {
+    -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
+    -fx-font-size: 17px;
+    -fx-text-fill: #FFFFFF;
+    -fx-alignment: CENTER_LEFT;
+    -fx-min-height: 44px;
+    -fx-padding: 10 26 10 26;
+    -fx-cursor: hand;
+    -fx-background-color:
+            linear-gradient(to bottom, #8ab0e6, #4b74b8),
+            linear-gradient(to bottom, #232329, #151519);
+    -fx-background-insets: 0, 2;
+    -fx-shape: "M 18 0 L 282 0 L 300 22 L 282 44 L 18 44 L 0 22 Z";
+}
+
+.answer-btn:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, #ffe066, #e07b00),
+            linear-gradient(to bottom, #2c3444, #181c26);
+    -fx-background-insets: 0, 2;
+}
+
+.prize-ladder {
+    -fx-background-image: url("graphics/MoneyTree.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-border-color: #8ab0e6;
+    -fx-border-width: 0 0 0 2;
+    -fx-padding: 14 12 14 10;
+}
+
+.prize-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 6px;
+    -fx-padding: 2 14 2 12;
+    -fx-min-height: 26px;
+    -fx-max-height: 26px;
+}
+
+.prize-row .q-num {
+    -fx-min-width: 24px;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
+    -fx-font-size: 15px;
+    -fx-text-fill: #F5A623;
+}
+
+/* White Diamond Indicator */
+.prize-row .diamond {
+    -fx-min-width: 18px;
+    -fx-alignment: CENTER;
+    -fx-font-size: 11px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.prize-row .q-amount {
+    -fx-font-family: "Conduit ITC", "ITC Conduit", "Segoe UI", sans-serif;
+    -fx-font-size: 15px;
+    -fx-text-fill: #F5A623;
+}
+
+.safe-row .q-num,
+.safe-row .q-amount {
+    -fx-text-fill: #FFFFFF;
+}
+
+.active-prize-row {
+    -fx-background-color:
+            linear-gradient(to bottom, #f0f4fa, #7e8da6),
+            linear-gradient(to bottom, #ffd84d 0%, #f59e0b 55%, #c26200 100%);
+    -fx-background-insets: 0, 1.5;
+    -fx-shape: "M 13 0 L 202 0 L 215 13 L 202 26 L 13 26 L 0 13 Z";
+}
+
+.active-prize-row .q-num,
+.active-prize-row .q-amount {
+    -fx-text-fill: #111111;
+}
+
+.active-prize-row .diamond {
+    -fx-text-fill: #FFFFFF;
+}
