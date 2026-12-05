@@ -112,7 +112,7 @@ public class GameController {
     @FXML public void chooseC() {handleAnswer(2);}
     @FXML public void chooseD() {handleAnswer(3);}
 
-    @FXML public void FiftyFifty() {
+    @FXML public void useFiftyFifty() {
         try {
             int[] hideIndices = lifelineService.useFiftyFifty(gameLogic.getCurrentQuestion());
             Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
@@ -125,7 +125,7 @@ public class GameController {
         }
     }
 
-    @FXML public void phoneAFriend() {
+    @FXML public void usePhoneAFriend() {
         try {
             String hint = lifelineService.usePhoneAFriend(
                     gameLogic.getCurrentQuestion(),
@@ -138,7 +138,7 @@ public class GameController {
         }
     }
 
-    @FXML public void askTheAudience() {
+    @FXML public void useAskTheAudience() {
         try {
             String stats = lifelineService.useAskTheAudience(
                     gameLogic.getCurrentQuestion(),
@@ -151,7 +151,7 @@ public class GameController {
         }
     }
 
-    @FXML public void switchQuestion() {
+    @FXML public void useSwitchQuestion() {
         try {
             Question replace = lifelineService.useSwitchQuestion(gameLogic.getCurrentQuestionIndex(), gameLogic.getBackupQuestions());
             gameLogic.replaceCurrentQuestion(replace);
