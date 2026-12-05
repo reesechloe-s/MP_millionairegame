@@ -3,76 +3,149 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" styleClass="game-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="millionairegame.GameController">
-    <top>
-        <HBox alignment="CENTER_LEFT" prefHeight="90.0" spacing="15.0" BorderPane.alignment="CENTER_LEFT">
-            <padding>
-                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
-            </padding>
-            <children>
-                <Button fx:id="fiftyfiftyButton" mnemonicParsing="false" onAction="#useFiftyFifty" styleClass="lifeline-btn" text="50:50" />
-                <Button fx:id="phoneAFriendButton" mnemonicParsing="false" onAction="#usePhoneAFriend" styleClass="lifeline-btn" text="Phone a Friend" />
-                <Button fx:id="asktheAudienceButton" mnemonicParsing="false" onAction="#useAskTheAudience" styleClass="lifeline-btn" text="Ask the Audience" />
-                <Button fx:id="switchQuestionButton" mnemonicParsing="false" onAction="#useSwitchQuestion" styleClass="lifeline-btn" text="Switch Question" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" styleClass="play-again-btn" text="Play Again" />
-            </children>
-        </HBox>
-    </top>
-    <center>
-        <VBox alignment="CENTER" spacing="22.0" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets bottom="25.0" left="25.0" right="25.0" top="10.0" />
-            </padding>
-            <children>
-                <Label fx:id="lifelineResultLabel" maxWidth="1.7976931348623157E308" styleClass="lifeline-result-label" wrapText="true" />
-                <Label fx:id="questionLabel" maxWidth="1.7976931348623157E308" styleClass="question-label" wrapText="true" />
-                <GridPane alignment="CENTER" hgap="16.0" vgap="14.0">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                    <children>
-                        <Button fx:id="chooseAButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseA" styleClass="answer-btn" />
-                        <Button fx:id="chooseBButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseB" styleClass="answer-btn" GridPane.columnIndex="1" />
-                        <Button fx:id="chooseCButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseC" styleClass="answer-btn" GridPane.rowIndex="1" />
-                        <Button fx:id="chooseDButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseD" styleClass="answer-btn" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                    </children>
-                </GridPane>
-            </children>
-        </VBox>
-    </center>
-    <right>
-        <VBox fx:id="prizeLadderBox" alignment="CENTER_LEFT" prefWidth="235.0" spacing="3.0" styleClass="prize-ladder">
-            <children>
-                <HBox styleClass="prize-row, safe-row"><Label styleClass="q-num" text="15" /><Label styleClass="diamond"/><Label styleClass="q-amount" text="₱ 1,000,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="14" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 500,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="13" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 250,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="12" /><Label styleClass="diamond"  /><Label styleClass="q-amount" text="₱ 125,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="11" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 64,000" /></HBox>
-                <HBox styleClass="prize-row, safe-row"><Label styleClass="q-num" text="10" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 32,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="9" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 16,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="8" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 8,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="7" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 4,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="6" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 2,000" /></HBox>
-                <HBox styleClass="prize-row, safe-row"><Label styleClass="q-num" text="5" /><Label styleClass="diamond"/><Label styleClass="q-amount" text="₱ 1,000" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="4" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 500" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="3" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 300" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="2" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 200" /></HBox>
-                <HBox styleClass="prize-row"><Label styleClass="q-num" text="1" /><Label styleClass="diamond" /><Label styleClass="q-amount" text="₱ 100" /></HBox>
-            </children>
-        </VBox>
-    </right>
-</BorderPane>
+
+<StackPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="millionairegame.GameController">
+   <children>
+      <ImageView fitHeight="600.0" fitWidth="900.0" opacity="0.91" pickOnBounds="true">
+         <image>
+            <Image url="@graphics/set-bg.png" />
+         </image>
+      </ImageView>
+      <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: rgba(5, 12, 35, 0.30);" styleClass="gam" stylesheets="@style.css">
+          <top>
+              <HBox alignment="CENTER_LEFT" prefHeight="90.0" spacing="15.0" BorderPane.alignment="CENTER_LEFT">
+                  <padding>
+                      <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                  </padding>
+                  <children>
+                      <Button fx:id="fiftyfiftyButton" mnemonicParsing="false" onAction="#useFiftyFifty" styleClass="lifeline-btn" text="50:50" />
+                      <Button fx:id="phoneAFriendButton" mnemonicParsing="false" onAction="#usePhoneAFriend" styleClass="lifeline-btn" text="Phone a Friend" />
+                      <Button fx:id="asktheAudienceButton" mnemonicParsing="false" onAction="#useAskTheAudience" styleClass="lifeline-btn" text="Ask the Audience" />
+                      <Button fx:id="switchQuestionButton" mnemonicParsing="false" onAction="#useSwitchQuestion" styleClass="lifeline-btn" text="Switch Question" />
+                      <Region HBox.hgrow="ALWAYS" />
+                      <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" styleClass="play-again-btn" text="Play Again" />
+                  </children>
+              </HBox>
+          </top>
+          <center>
+              <VBox alignment="CENTER" spacing="22.0" BorderPane.alignment="CENTER">
+                  <padding>
+                      <Insets bottom="25.0" left="25.0" right="25.0" top="10.0" />
+                  </padding>
+                  <children>
+                      <Label fx:id="lifelineResultLabel" maxWidth="1.7976931348623157E308" styleClass="lifeline-result-label" wrapText="true" />
+                      <Label fx:id="questionLabel" maxWidth="1.7976931348623157E308" styleClass="question-label" wrapText="true" />
+                      <GridPane alignment="CENTER" hgap="16.0" vgap="14.0">
+                          <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                          <children>
+                              <Button fx:id="chooseAButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseA" styleClass="answer-btn" />
+                              <Button fx:id="chooseBButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseB" styleClass="answer-btn" GridPane.columnIndex="1" />
+                              <Button fx:id="chooseCButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseC" styleClass="answer-btn" GridPane.rowIndex="1" />
+                              <Button fx:id="chooseDButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#chooseD" styleClass="answer-btn" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                          </children>
+                      </GridPane>
+                  </children>
+              </VBox>
+          </center>
+          <right>
+              <VBox fx:id="prizeLadderBox" alignment="CENTER_LEFT" prefWidth="235.0" spacing="3.0" styleClass="prize-ladder">
+                  <children>
+                      <HBox styleClass="prize-row, safe-row">
+                     <Label styleClass="q-num" text="15" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 1,000,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="14" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 500,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="13" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 250,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="12" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 125,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="11" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 64,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row, safe-row">
+                     <Label styleClass="q-num" text="10" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 32,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="9" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 16,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="8" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 8,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="7" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 4,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="6" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 2,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row, safe-row">
+                     <Label styleClass="q-num" text="5" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 1,000" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="4" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 500" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="3" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 300" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="2" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 200" />
+                  </HBox>
+                      <HBox styleClass="prize-row">
+                     <Label styleClass="q-num" text="1" />
+                     <Label styleClass="diamond" />
+                     <Label styleClass="q-amount" text="₱ 100" />
+                  </HBox>
+                  </children>
+              </VBox>
+          </right>
+      </BorderPane>
+   </children>
+</StackPane>
