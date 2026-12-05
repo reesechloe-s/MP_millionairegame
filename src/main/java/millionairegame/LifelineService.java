@@ -4,12 +4,13 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Handles the four lifelines (50:50, Phone a friend, ask the audience, switch the question)
+ * Handles the four lifelines (50:50, Phone a Friend, Ask the Audience, Switch the Question)
  * and tracks whether each lifeline has already been used in the current game.
  *
  * Phone a Friend and Ask the Audience are more accurate on easy questions and less accurate on hard ones.
  * Both also respect 50:50: once two choices are hidden, they never point at (or give votes to) a hidden choice.
  */
+
 public class LifelineService {
     private final Random random = new Random();
     private boolean fiftyFiftyUsed = false;
@@ -17,35 +18,40 @@ public class LifelineService {
     private boolean askTheAudienceUsed = false;
     private boolean switchTheQuestionUsed = false;
 
-    // Remembers which choices 50:50 hid, and for which question.
-    // Compared by reference (==), so the controller must pass the same Question object to every lifeline.
+    // track the specific question where 50:50 was used, along with the two hidden choices
     private Question fiftyFiftyQuestion = null;
     private int[] hiddenIndices = new int[0];
-
-    // used by the one-argument versions of the lifelines, which don't know the question number: assume medium
-    private static final int DEFAULT_QUESTION_INDEX = 7;
 
     // Settings per difficulty tier. Each array has 3 slots:
     // slot 0 = easy (Q1 - Q5), slot 1 = medium (Q6 - Q10), slot 2 = hard (Q11 - Q15)
 
-    // Ask the Audience: chance the crowd favors the correct answer
-    private static final double[] MIN_AUDIENCE_ACCURACY = {0.80, 0.65, 0.45};
-    private static final double[] MAX_AUDIENCE_ACCURACY = {0.90, 0.80, 0.65};
-    // Ask the Audience: % of votes the favored choice gets, when all 4 choices are still shown
+    // Ask the Audience: randomized accuracy range per tier
+    private static final double[] MIN_AUDIENCE_ACCURACY = {0.85, 0.65, 0.45};
+    private static final double[] MAX_AUDIENCE_ACCURACY = {0.95, 0.80, 0.60};
+    private static final double MIN_ACCURACY_TWO_CHOICES = 0.70; // used after 50:50 removes two choices (e.g. bumps hard tier accuracy from 0.45 up to 0.70)
+
+    // Ask the Audience: randomized leader % range per tier
     private static final int[] MIN_LEADER_SHARE = {55, 45, 35};
-    private static final int[] MAX_LEADER_SHARE = {80, 70, 55};
-
-    // After 50:50 only 2 choices remain, so the numbers change:
-    // the crowd should beat a coin flip, and the favored choice needs more than 50% to be the leader
-    private static final double MIN_ACCURACY_TWO_CHOICES = 0.60;
+    private static final int[] MAX_LEADER_SHARE = {85, 72, 60};
     private static final int[] MIN_LEADER_SHARE_TWO_CHOICES = {65, 58, 52};
-    private static final int[] MAX_LEADER_SHARE_TWO_CHOICES = {90, 80, 70};
+    private static final int[] MAX_LEADER_SHARE_TWO_CHOICES = {92, 82, 74};
 
-    // Phone a Friend: how sure the friend is (in %). This is also the real chance the friend is right.
-    private static final int[] MIN_FRIEND_CONFIDENCE = {70, 50, 35};
+    // Phone a Friend: randomized accuracy & confidence range per tier
+    // (1 person is slightly less accurate than a whole studio audience)
+    private static final double[] MIN_FRIEND_ACCURACY = {0.80, 0.60, 0.40};
+    private static final double[] MAX_FRIEND_ACCURACY = {0.90, 0.75, 0.58};
+    private static final double MIN_FRIEND_ACCURACY_TWO_CHOICES = 0.65;
+
+    // Friend's stated confidence % when right
+    private static final int[] MIN_FRIEND_CONFIDENCE = {70, 55, 40};
     private static final int[] MAX_FRIEND_CONFIDENCE = {95, 80, 65};
-    private static final int MIN_FRIEND_CONFIDENCE_TWO_CHOICES = 50; // with 2 choices, never worse than a coin flip
 
+    /**
+     * Eliminates two incorrect choices and records which question where 50:50 was applied to.
+     *
+     * @param question the current question
+     * @return an array of two choice indices (0 - 3) to hide in the UI
+     */
     public int[] useFiftyFifty(Question question) {
         if (question == null) {
             throw new IllegalArgumentException("Question cannot be null.");
@@ -55,40 +61,35 @@ public class LifelineService {
         }
         fiftyFiftyUsed = true;
 
-        // gather incorrect indices
-        int[] wrongAnsIndices = new int[3]; // create a new array with 3 slots for the 3 wrong ans
-        int count = 0; // track how many indices found so far (for the loop)
-        for (int i = 0; i < 4; i++) { // loop through all the 4 ans indices
-            if (i != question.getCorrectAnsIndex()) { // if this index is not the correct one,
-                wrongAnsIndices[count++] = i; // add it to current slot
+        // gather the 3 incorrect indices
+        int[] wrongAnsIndices = new int[3];
+        int count = 0;
+        for (int i = 0; i < 4; i++) {
+            if (i != question.getCorrectAnsIndex()) {
+                wrongAnsIndices[count++] = i;
             }
         }
 
-        // wrong ans to keep vs to hide
-        int keepWrong = random.nextInt(3); // randomly pick 1 of the 3 wrong ans to keep
-        int[] toHide = new int[2]; // create a new array for hiding 2 of the wrong ans
+        // randomly pick 1 wrong choice to keep visible, and mark the other 2 to hide
+        int keepWrong = random.nextInt(3);
+        int[] toHide = new int[2];
         int hideCount = 0;
         for (int i = 0; i < 3; i++) {
-            if (i != keepWrong) { // if the index is not the one to keep
-                toHide[hideCount++] = wrongAnsIndices[i]; // grab the actual wrong choice index stored in that slot
+            if (i != keepWrong) {
+                toHide[hideCount++] = wrongAnsIndices[i];
             }
         }
 
-        // remember what was hidden so the other lifelines don't use those choices
+        // Track this question so Phone a Friend / Ask the Audience know to ignore hiddenIndices
+        // and won't carry them over if Switch the Question later loads a new Question object
         fiftyFiftyQuestion = question;
         hiddenIndices = toHide;
         return toHide;
     }
 
-    // Fallback for callers that only pass the question (matches the original agreed method list).
-    // It can't know the tier, so it assumes a medium question. Prefer the 2-argument version below.
-    public String usePhoneAFriend(Question question) {
-        return usePhoneAFriend(question, DEFAULT_QUESTION_INDEX);
-    }
-
     /**
-     * The friend picks an answer. The easier the question, the more sure (and the more likely correct) the friend is.
-     * The friend only picks from the choices still shown, and the confidence % shown is the real chance of being right.
+     * The friend picks an answer. The easier the question, the more likely the friend is right.
+     * Accuracy is decided first before rolling stated confidence so a wrong guess never sounds overly certain.
      *
      * @param question the current question
      * @param currentQuestionIndex zero-based index of the current question (0 - 14), used to find the tier
@@ -100,20 +101,29 @@ public class LifelineService {
         if (phoneAFriendUsed) {
             throw new LifelineAlreadyUsedException("Phone a friend already used.");
         }
-        // get the tier BEFORE marking the lifeline as used, so a bad index doesn't waste the lifeline
+        // get the tier before marking the lifeline as used, so an invalid index doesn't waste the lifeline
         int tier = getTier(currentQuestionIndex);
         phoneAFriendUsed = true;
 
         int[] visible = getVisibleIndices(question); // 4 choices normally, 2 after 50:50
 
-        // how sure the friend is, inside the tier's range
-        int minConfidence = MIN_FRIEND_CONFIDENCE[tier];
+        // 1. Roll randomized accuracy within the tier's range, then decide whether the friend gets it right
+        double minAcc = MIN_FRIEND_ACCURACY[tier];
         if (visible.length == 2) {
-            minConfidence = Math.max(minConfidence, MIN_FRIEND_CONFIDENCE_TWO_CHOICES);
+            minAcc = Math.max(minAcc, MIN_FRIEND_ACCURACY_TWO_CHOICES);
         }
-        int confidence = minConfidence + random.nextInt(MAX_FRIEND_CONFIDENCE[tier] - minConfidence + 1);
+        double accuracy = minAcc + random.nextDouble() * (MAX_FRIEND_ACCURACY[tier] - minAcc);
+        int indexChosenByFriend = pickIndexWithChance(question.getCorrectAnsIndex(), visible, accuracy);
 
-        int indexChosenByFriend = pickIndexWithChance(question.getCorrectAnsIndex(), visible, confidence / 100.0);
+        // 2. Roll confidence within the tier's range (if wrong, cap at 30%-55% so they sound hesitant)
+        int minConf = MIN_FRIEND_CONFIDENCE[tier];
+        int maxConf = MAX_FRIEND_CONFIDENCE[tier];
+        // if wrong, capped at 30%-55% so they sound unsure (to avoid scenario when they are wrong but they said they are very sure)
+        if (indexChosenByFriend != question.getCorrectAnsIndex()) {
+            minConf = 30;
+            maxConf = 55;
+        }
+        int confidence = minConf + random.nextInt(maxConf - minConf + 1);
 
         char[] letters = {'A', 'B', 'C', 'D'};
         String answerText = letters[indexChosenByFriend] + ": " + question.getChoices()[indexChosenByFriend];
@@ -121,22 +131,8 @@ public class LifelineService {
         return "Your friend chose " + answerText + ", and is " + confidence + "% sure.";
     }
 
-    // Fallback for callers that only pass the question (matches the original agreed method list).
-    // It can't know the tier, so it assumes a medium question. Prefer the 2-argument version below.
-    public String useAskTheAudience(Question question) {
-        return useAskTheAudience(question, DEFAULT_QUESTION_INDEX);
-    }
-
     /**
-     * Shows how the audience voted. Their accuracy depends on the difficulty tier of the question:
-     * the easier the question, the more likely the crowd favors the correct answer.
-     *
-     * Behavior:
-     * - The favored answer is the correct one with the tier's accuracy (ex: easy = 80-90%), otherwise a wrong one.
-     * - The favored answer always has the highest percentage (strictly higher than the others).
-     * - The remaining votes are split among the other shown choices.
-     * - Choices hidden by 50:50 get 0%.
-     * - All four percentages add up to exactly 100%.
+     * Shows how the audience voted. Their accuracy depends on the difficulty tier of the question.
      *
      * @param question the current question
      * @param currentQuestionIndex zero-based index of the current question (0 - 14), used to find the tier
@@ -148,27 +144,31 @@ public class LifelineService {
         if (askTheAudienceUsed) {
             throw new LifelineAlreadyUsedException("Ask the audience has already been used.");
         }
-        // get the tier BEFORE marking the lifeline as used, so a bad index doesn't waste the lifeline
+        // get the tier before marking the lifeline as used, so an invalid index doesn't waste the lifeline
         int tier = getTier(currentQuestionIndex);
         askTheAudienceUsed = true;
 
         int[] visible = getVisibleIndices(question); // 4 choices normally, 2 after 50:50
         boolean twoChoicesLeft = (visible.length == 2);
 
-        // 1. who does the crowd favor? (depends on the tier's accuracy)
-        double minAccuracy = MIN_AUDIENCE_ACCURACY[tier];
+        // 1. Roll randomized accuracy within the tier's range, then decide whether the crowd favors the right answer
+        double minAcc = MIN_AUDIENCE_ACCURACY[tier];
         if (twoChoicesLeft) {
-            minAccuracy = Math.max(minAccuracy, MIN_ACCURACY_TWO_CHOICES);
+            minAcc = Math.max(minAcc, MIN_ACCURACY_TWO_CHOICES);
         }
-        double accuracy = minAccuracy + random.nextDouble() * (MAX_AUDIENCE_ACCURACY[tier] - minAccuracy);
+        double accuracy = minAcc + random.nextDouble() * (MAX_AUDIENCE_ACCURACY[tier] - minAcc);
         int majorityAnsIndex = pickIndexWithChance(question.getCorrectAnsIndex(), visible, accuracy);
 
-        // 2. how strongly do they favor it? (lower for harder tiers)
+        // 2. Roll leader % within the tier's range (if wrong, keep the crowd visibly split)
         int minShare = twoChoicesLeft ? MIN_LEADER_SHARE_TWO_CHOICES[tier] : MIN_LEADER_SHARE[tier];
         int maxShare = twoChoicesLeft ? MAX_LEADER_SHARE_TWO_CHOICES[tier] : MAX_LEADER_SHARE[tier];
+        if (majorityAnsIndex != question.getCorrectAnsIndex()) {
+            minShare = twoChoicesLeft ? 51 : 30;
+            maxShare = twoChoicesLeft ? 58 : 45;
+        }
         int majorityPercentage = minShare + random.nextInt(maxShare - minShare + 1);
 
-        // 3. the other shown choices (3 normally, 1 after 50:50)
+        // 3. Collect the other shown choices (3 normally, 1 after 50:50)
         int[] others = new int[visible.length - 1];
         int otherCount = 0;
         for (int i = 0; i < visible.length; i++) {
@@ -177,7 +177,7 @@ public class LifelineService {
             }
         }
 
-        // 4. split the leftover votes among them (none can reach the majority's share)
+        // 4. Split the leftover votes among them (none can reach the majority's share)
         int[] shares;
         if (others.length == 3) {
             shares = splitRemainingVotes(100 - majorityPercentage, majorityPercentage - 1);
@@ -185,7 +185,7 @@ public class LifelineService {
             shares = new int[]{100 - majorityPercentage}; // only one other choice left, it gets everything else
         }
 
-        // 5. put the numbers into the A/B/C/D slots (hidden choices stay at 0)
+        // 5. Put the numbers into the A/B/C/D slots (hidden choices stay at 0)
         int[] percentages = new int[4];
         percentages[majorityAnsIndex] = majorityPercentage;
         for (int i = 0; i < others.length; i++) {
@@ -195,6 +195,7 @@ public class LifelineService {
         return "A: " + percentages[0] + "% | B: " + percentages[1] + "% | C: " + percentages[2] + "% | D: " + percentages[3] + "%";
     }
 
+    // --- PRIVATE HELPER FUNCTIONS ---
     // returns the choices that are still shown: all 4, or the 2 left after 50:50 was used on this question
     private int[] getVisibleIndices(Question question) {
         boolean fiftyFiftyApplies = (question == fiftyFiftyQuestion);
@@ -230,7 +231,7 @@ public class LifelineService {
     // splits `total` votes into 3 shuffled shares that add up to exactly `total`, with no share above `cap`
     private int[] splitRemainingVotes(int total, int cap) {
         int[] shares = new int[3];
-        // retry until every share is within the cap (always ends quickly: the cap is at least 34 while total is at most 65)
+        // retry until every share is within the cap (always ends quickly: the cap is at least 29 while total is at most 70)
         do {
             shares[0] = random.nextInt(total + 1);
             shares[1] = random.nextInt(total - shares[0] + 1);
