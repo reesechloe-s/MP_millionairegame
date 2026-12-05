@@ -1,5 +1,9 @@
 package millionairegame;
 
+// imports for the favicon
+import javafx.scene.image.Image;
+import java.io.InputStream;
+
 import javafx.animation.FadeTransition;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -33,7 +37,16 @@ public class Main extends Application {
         stage.setTitle("Who Wants to Be a Millionaire?");
         stage.setScene(scene);
         stage.setResizable(false); // the screens are designed for a fixed 900 x 600 window
+
+        InputStream iconStream = getClass().getResourceAsStream("graphics/logo.png");
+        if (iconStream != null) {
+            stage.getIcons().add(new Image(iconStream));
+        } else {
+            System.out.println("Warning: Missing window icon file.");
+        }
         stage.show();
+
+
     }
 
     private void loadCustomFont(String relativePath) {

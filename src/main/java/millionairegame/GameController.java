@@ -37,6 +37,7 @@ public class GameController {
     @FXML public Button chooseBButton;
     @FXML public Button chooseCButton;
     @FXML public Button chooseDButton;
+    @FXML public Button muteButton;
     @FXML public Label lifelineResultLabel;
     @FXML public Label questionLabel;
     @FXML public VBox prizeLadderBox;
@@ -44,7 +45,8 @@ public class GameController {
 
     //initialize new game
     @FXML public void initialize() {
-
+        SoundManager.playBgm("questions.mp3");
+        updateMuteButtonText();
         try {
             gameLogic = new GameLogic();
             lifelineService = new LifelineService();
@@ -53,6 +55,21 @@ public class GameController {
         } catch (InvalidQuestionException e) {
             questionLabel.setText(e.getMessage());
 
+        }
+    }
+    // helper function for muting audio
+    @FXML
+    private void toggleMute() {
+        SoundManager.toggleMute();
+        updateMuteButtonText();
+        if (!SoundManager.isMuted()) {
+            SoundManager.playSfx("click.mp3");
+        }
+    }
+
+    private void updateMuteButtonText() {
+        if (muteButton != null) {
+            muteButton.setText(SoundManager.isMuted() ? "Unmute" : "Mute");
         }
     }
 
@@ -110,41 +127,42 @@ public class GameController {
      */
 
     private void handleAnswer(int chosenIndex) {
-        Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
-        String[] letters = {"A: ", "B: ", "C: ", "D: "};
+        SoundManager.stopSfx(); // cancel any running lifeline audio/callback
+        stopTypewriter();
 
+        Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
         for (int i = 0; i < 4; i++) {
-            answerButtons[i].setDisable(true); // so user cant spam click
+            answerButtons[i].setDisable(true); // prevent spam clicking
         }
 
         boolean isRight = gameLogic.checkAnswer(chosenIndex);
+        String resultSfx;
+
         if (isRight) {
+            resultSfx = "correct.mp3";
             answerButtons[chosenIndex].getStyleClass().add("correct");
         } else {
+            resultSfx = "wrong.mp3";
             answerButtons[chosenIndex].getStyleClass().add("wrong");
             answerButtons[gameLogic.getCurrentQuestion().getCorrectAnsIndex()].getStyleClass().add("correct");
             shakeNode(answerButtons[chosenIndex]);
         }
 
-        //create a pause transition so it doesn't run all at once
-        PauseTransition pause = new PauseTransition(Duration.seconds(2.0));
-        //when transition finishes
-        pause.setOnFinished(event -> {
+        // Advance only after correct.mp3 or wrong.mp3 finishes playing
+        SoundManager.playTimedSfx(resultSfx, () -> {
             if (isRight) {
                 if (gameLogic.hasNextQuestion()) {
-                    gameLogic.advanceToNextQuestion(); // if right answer, move on to next question
+                    gameLogic.advanceToNextQuestion();
                     loadCurrentQuestion();
                 } else {
                     ladderPulse();
-                    endGame(true, gameLogic.getTopPrize()); //when winner
+                    endGame(true, gameLogic.getTopPrize());
                 }
             } else {
                 ladderPulse();
-                endGame(false, gameLogic.getSafePrize()); //when player does not reach end
+                endGame(false, gameLogic.getSafePrize());
             }
         });
-        pause.play();
-
     }
 
     //animation helpers
@@ -221,20 +239,28 @@ public class GameController {
     @FXML public void chooseC() {handleAnswer(2);}
     @FXML public void chooseD() {handleAnswer(3);}
 
-    //removes two wrong answers
+    //removes two wrong answers on the audio beat
     @FXML public void useFiftyFifty() {
         try {
             int[] hideIndices = lifelineService.useFiftyFifty(gameLogic.getCurrentQuestion());
-            Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
-
-            answerButtons[hideIndices[0]].setVisible(false);
-            answerButtons[hideIndices[1]].setVisible(false);
             fiftyfiftyButton.setDisable(true); // so that they cant reuse the fifty-fifty button
+            stopTypewriter();
+
+            SoundManager.playSfx("50-50.mp3");
+
+            callAFriendPause = new PauseTransition(Duration.seconds(0.2));
+            callAFriendPause.setOnFinished(e -> {
+                Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
+                answerButtons[hideIndices[0]].setVisible(false);
+                answerButtons[hideIndices[1]].setVisible(false);
+            });
+            callAFriendPause.play();
         } catch (LifelineAlreadyUsedException e) {
             lifelineResultLabel.setText(e.getMessage());
         }
     }
 
+    // reveals the friend's hint on the audio beat
     @FXML public void usePhoneAFriend() {
         try {
             String hint = lifelineService.usePhoneAFriend(
@@ -244,40 +270,57 @@ public class GameController {
             phoneAFriendButton.setDisable(true); // so that they cannot use the button again
             stopTypewriter(); //for animation
             lifelineResultLabel.setText("Calling a friend...");
-            callAFriendPause = new PauseTransition(Duration.seconds(1.0));
-            callAFriendPause.setOnFinished(e -> typewriterEffect(hint));
-            callAFriendPause.play();
 
+            SoundManager.pauseBgm();
+            SoundManager.playSfx("phone-a-friend.mp3");
+
+            callAFriendPause = new PauseTransition(Duration.seconds(4.0));
+            callAFriendPause.setOnFinished(e -> {
+                SoundManager.resumeBgm();
+                typewriterEffect(hint);
+            });
+            callAFriendPause.play();
         } catch (LifelineAlreadyUsedException e) {
             lifelineResultLabel.setText(e.getMessage());
         }
     }
 
-    //simulated audience percentage since there is no actual live audience
+    // Simulated audience poll. revealed on the audio beat.
     @FXML public void useAskTheAudience() {
         try {
             String stats = lifelineService.useAskTheAudience(
                     gameLogic.getCurrentQuestion(),
                     gameLogic.getCurrentQuestionIndex()
             );
-
-            // display the audience chart
-            int[] percentages = parseAudiencePercentages(stats); //turn string to integer so that we can present in the bar chart
-            XYChart.Series<String, Number> series = new XYChart.Series<>();
-            String[] letters = {"A", "B", "C", "D"};
-            for (int i = 0; i < 4; i++) {
-                series.getData().add(new XYChart.Data<>(letters[i], percentages[i]));
-            }
-
-            if (audienceChart != null) {
-                audienceChart.getData().clear();
-                audienceChart.getData().add(series);
-                audienceChart.setVisible(true);
-                audienceChart.setManaged(true);
-            }
-
-            lifelineResultLabel.setText(stats);
             asktheAudienceButton.setDisable(true);
+            stopTypewriter();
+            lifelineResultLabel.setText("Polling the audience...");
+
+            SoundManager.pauseBgm();
+            SoundManager.playSfx("ask-the-audience.mp3");
+
+            // Match this duration (in seconds) to the exact timestamp of the "boom"
+            callAFriendPause = new PauseTransition(Duration.seconds(5.0));
+            callAFriendPause.setOnFinished(e -> {
+                SoundManager.resumeBgm();
+
+                int[] percentages = parseAudiencePercentages(stats);
+                XYChart.Series<String, Number> series = new XYChart.Series<>();
+                String[] letters = {"A", "B", "C", "D"};
+                for (int i = 0; i < 4; i++) {
+                    series.getData().add(new XYChart.Data<>(letters[i], percentages[i]));
+                }
+
+                if (audienceChart != null) {
+                    audienceChart.getData().clear();
+                    audienceChart.getData().add(series);
+                    audienceChart.setVisible(true);
+                    audienceChart.setManaged(true);
+                }
+
+                lifelineResultLabel.setText(stats);
+            });
+            callAFriendPause.play();
         } catch (LifelineAlreadyUsedException e) {
             lifelineResultLabel.setText(e.getMessage());
         }
@@ -299,9 +342,19 @@ public class GameController {
     @FXML public void useSwitchQuestion() {
         try {
             Question replace = lifelineService.useSwitchQuestion(gameLogic.getCurrentQuestionIndex(), gameLogic.getBackupQuestions());
-            gameLogic.replaceCurrentQuestion(replace);
-            loadCurrentQuestion(); //refresh
             switchQuestionButton.setDisable(true);
+            stopTypewriter();
+            lifelineResultLabel.setText("Switching question...");
+
+
+            SoundManager.playSfx("whoosh.mp3");
+
+            callAFriendPause = new PauseTransition(Duration.seconds(1.5));
+            callAFriendPause.setOnFinished(e -> {
+                gameLogic.replaceCurrentQuestion(replace);
+                loadCurrentQuestion(); //refresh
+            });
+            callAFriendPause.play();
         } catch (LifelineAlreadyUsedException e) {
             lifelineResultLabel.setText(e.getMessage());
         }
@@ -309,6 +362,7 @@ public class GameController {
 
 
     @FXML public void playAgain() { //resets the buttons as well so they can play again
+        SoundManager.playSfx("click.mp3");
         try {
             stopTypewriter();
             gameLogic = new GameLogic();

@@ -37,6 +37,7 @@
                       <Button fx:id="switchQuestionButton" mnemonicParsing="false" onAction="#useSwitchQuestion" styleClass="lifeline-btn" text="Switch Question" />
                       <Region HBox.hgrow="ALWAYS" />
                       <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" styleClass="play-again-btn" text="Play Again" />
+                  <Button fx:id="muteButton" mnemonicParsing="false" onAction="#toggleMute" styleClass="mute-btn" stylesheets="@style.css" text="🔇 Mute" />
                   </children>
               </HBox>
           </top>

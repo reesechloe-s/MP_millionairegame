@@ -24,11 +24,15 @@ public class EndController {
      * @param finalPrize the prize won (the top prize, or the last safe level's prize, or 0)
      */
     public void setResults(boolean isWinner, int finalPrize) {
+        SoundManager.stopBgm();
+
         if (isWinner) {
             endTitleLabel.setText("You're a Millionaire!");
+            SoundManager.playSfx("jackpot-millionaire.mp3");
         } else {
             endTitleLabel.setText("Game Over");
             endTitleLabel.getStyleClass().add("game-over-title"); // game over design
+            SoundManager.playSfx("millionaire-fail.mp3");
         }
         finalPrizeLabel.setText("You won: " + CURRENCY + String.format("%,d", finalPrize)); // ex: 32000 -> "₱32,000"
     }
@@ -36,6 +40,8 @@ public class EndController {
     // Play Again button: onAction="#playAgain"
     @FXML
     private void playAgain() throws IOException {
+        SoundManager.playSfx("click.mp3");
+        SoundManager.playBgm("bgm-theme.mp3");
         // loading Game.fxml creates a brand new GameController, so the game starts from Q1 again
         Main.switchScene("Game.fxml");
     }
