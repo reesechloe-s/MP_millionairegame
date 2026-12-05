@@ -128,12 +128,13 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 4, 0.85, 0, 1);
 }
 
-/* White Diamond Indicator */
 .prize-row .diamond {
-    -fx-min-width: 18px;
-    -fx-alignment: CENTER;
-    -fx-font-size: 11px;
-    -fx-text-fill: #FFFFFF;
+    -fx-min-width: 8px;
+    -fx-max-width: 8px;
+    -fx-min-height: 8px;
+    -fx-max-height: 8px;
+    -fx-shape: "M 5 0 L 10 5 L 5 10 L 0 5 Z";
+    -fx-background-color: #FFFFFF;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 4, 0.85, 0, 1);
 }
 
@@ -145,7 +146,7 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 4, 0.85, 0, 1);
 }
 
-/* Safe Checkpoints (5, 10, 15) */
+
 .safe-row {
     -fx-background-color: rgba(12, 26, 71, 0.78);
 }
