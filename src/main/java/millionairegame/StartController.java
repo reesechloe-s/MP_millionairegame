@@ -23,12 +23,11 @@ public class StartController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("How to Play");
         alert.setHeaderText("Who Wants to Be a Millionaire?");
-        alert.setContentText(
-                "Answer 15 multiple-choice questions in a row to win the top prize.\n\n"
-                        + "- A wrong answer ends the game. You keep the prize of your last safe level (Q5 and Q10).\n"
-                        + "- You have lifelines, each usable once: 50:50, Phone a Friend, Ask the Audience, "
-                        + "and Switch the Question.\n"
-                        + "- Pick your answer carefully: there is no going back!");
+        alert.setContentText("""
+        Answer 15 questions in a row to win the ₱1,000,000 top prize.
+        • Wrong answer: Game over (you keep your last safe level: Q5 or Q10).
+        • Lifelines (1 use each): 50:50, Phone a Friend, Ask the Audience, Switch Question.
+        """);
         alert.showAndWait();
     }
 }

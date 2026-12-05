@@ -2,13 +2,9 @@ package millionairegame;
 
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
@@ -93,7 +89,7 @@ public class GameController {
         pause.setOnFinished(event -> {
             if (isRight) {
                 if (gameLogic.hasNextQuestion()) {
-                    gameLogic.advanceToNextQuestion(); // if right ans move on to next question
+                    gameLogic.advanceToNextQuestion(); // if right answer, move on to next question
                     loadCurrentQuestion();
                 } else {
                     endGame(true, gameLogic.getTopPrize()); //when winner

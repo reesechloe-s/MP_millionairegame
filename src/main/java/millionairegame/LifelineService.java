@@ -6,7 +6,7 @@ import java.util.Random;
 /**
  * Handles the four lifelines (50:50, Phone a Friend, Ask the Audience, Switch the Question)
  * and tracks whether each lifeline has already been used in the current game.
- *
+ * .
  * Phone a Friend and Ask the Audience are more accurate on easy questions and less accurate on hard ones.
  * Both also respect 50:50: once two choices are hidden, they never point at (or give votes to) a hidden choice.
  */
@@ -118,7 +118,7 @@ public class LifelineService {
         // 2. Roll confidence within the tier's range (if wrong, cap at 30%-55% so they sound hesitant)
         int minConf = MIN_FRIEND_CONFIDENCE[tier];
         int maxConf = MAX_FRIEND_CONFIDENCE[tier];
-        // if wrong, capped at 30%-55% so they sound unsure (to avoid scenario when they are wrong but they said they are very sure)
+        // if wrong, capped at 30%-55% so they sound unsure (to avoid scenario when they are wrong, but they said they are very sure)
         if (indexChosenByFriend != question.getCorrectAnsIndex()) {
             minConf = 30;
             maxConf = 55;
@@ -171,9 +171,9 @@ public class LifelineService {
         // 3. Collect the other shown choices (3 normally, 1 after 50:50)
         int[] others = new int[visible.length - 1];
         int otherCount = 0;
-        for (int i = 0; i < visible.length; i++) {
-            if (visible[i] != majorityAnsIndex) {
-                others[otherCount++] = visible[i];
+        for (int j : visible) {
+            if (j != majorityAnsIndex) {
+                others[otherCount++] = j;
             }
         }
 
@@ -217,10 +217,10 @@ public class LifelineService {
         }
         int wrongPick = random.nextInt(visible.length - 1); // which of the shown wrong choices to pick (0-based)
         int seen = 0;
-        for (int i = 0; i < visible.length; i++) {
-            if (visible[i] != correctIndex) {
+        for (int j : visible) {
+            if (j != correctIndex) {
                 if (seen == wrongPick) {
-                    return visible[i];
+                    return j;
                 }
                 seen++;
             }

@@ -11,14 +11,12 @@ import java.io.IOException;
  * GameController loads End.fxml and calls setResults(...) to fill in the labels.
  */
 public class EndController {
-    private static final String CURRENCY = "\u20B1"; // the peso sign
+    private static final String CURRENCY = "₱"; // the peso sign
 
     @FXML
     private Label endTitleLabel;   // "Game Over" or "You're a Millionaire!"
     @FXML
     private Label finalPrizeLabel; // ex: "You won: ₱32,000"
-    @FXML
-    private Button playAgainButton;
 
     /**
      * Fills in the End screen. Called by GameController right after loading End.fxml.
