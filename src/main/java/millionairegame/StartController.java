@@ -11,15 +11,20 @@ import java.io.IOException;
  */
 public class StartController {
 
-    // Start Game button: onAction="#startGame"
+    @FXML
+    private void initialize(){
+        SoundManager.playBgm("bgm-theme.mp3");
+    }
+
     @FXML
     private void startGame() throws IOException {
+        SoundManager.playSfx("click.mp3");
         Main.switchScene("Game.fxml");
     }
 
-    // How to Play button: onAction="#howToPlay"
     @FXML
     private void howToPlay() {
+        SoundManager.playSfx("click.mp3");
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("How to Play");
         alert.setHeaderText("Who Wants to Be a Millionaire?");
