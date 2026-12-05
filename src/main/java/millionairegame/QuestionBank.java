@@ -59,8 +59,8 @@ public class QuestionBank {
                     new String[]{"O(n)", "O(log n)", "O(nlogn)", "O(1)"}, 1));
 
             // Q12
-            questions.add(new Question("Which town in Zambales is home to Casa San Miguel and is known for hosting the Pundaquit Festival?",
-                    new String[]{"San Antonio", "Castillejos", "Masinloc", "Candelaria"}, 0));
+            questions.add(new Question("By default, which TCP/UDP port does Microsoft's Remote Desktop Protocol (RDP) listen on for incoming remote graphical sessions?",
+                    new String[]{"Port 22", "Port 445", "Port 3389", "Port 5900"}, 2));
 
             // Q13
             questions.add(new Question("Which college was attended by Onel de Guzman, the creator of the 2000 ILOVEYOU computer worm?",
@@ -96,12 +96,13 @@ public class QuestionBank {
                     new String[]{"Dec 30", "Nov 30", "Sept 30", "Oct 30"}, 1));
 
             // Backup for medium round (Q6 - 10) - tier 1
+            backupQuestions.add(new Question("Which town in Zambales is home to Casa San Miguel and is known for hosting the Pundaquit Festival?",
+                    new String[]{"San Antonio", "Castillejos", "Masinloc", "Candelaria"}, 0));
+
+            // Backup for hard round (Q11 - 15) - tier 2
             backupQuestions.add(new Question("Which is the default access modifier in Java?",
                     new String[]{"private", "public", "protected", "package private"}, 3));
 
-            // Backup for hard round (Q11 - 15) - tier 2
-            backupQuestions.add(new Question("By default, which TCP/UDP port does Microsoft's Remote Desktop Protocol (RDP) listen on for incoming remote graphical sessions?",
-                    new String[]{"Port 22", "Port 445", "Port 3389", "Port 5900"}, 2));
         } catch (IllegalArgumentException e) {
             throw new InvalidQuestionException("Failed to build backup questions: " + e.getMessage());
         }
