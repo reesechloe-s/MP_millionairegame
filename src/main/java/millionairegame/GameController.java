@@ -349,7 +349,7 @@ public class GameController {
 
             SoundManager.playSfx("whoosh.mp3");
 
-            callAFriendPause = new PauseTransition(Duration.seconds(1.5));
+            callAFriendPause = new PauseTransition(Duration.seconds(0.4));
             callAFriendPause.setOnFinished(e -> {
                 gameLogic.replaceCurrentQuestion(replace);
                 loadCurrentQuestion(); //refresh
