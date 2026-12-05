@@ -3,12 +3,19 @@ package millionairegame;
 import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
 import java.io.IOException;
+/**
+ * Controls the main gameplay screen (Game.fxml), connecting user interactions
+ * to GameLogic and LifelineService while managing UI feedback, prize ladder
+ * highlighting, animations, and the Ask the Audience bar chart.
+ */
 
 public class GameController {
     private GameLogic gameLogic;
@@ -33,8 +40,11 @@ public class GameController {
     @FXML public Label lifelineResultLabel;
     @FXML public Label questionLabel;
     @FXML public VBox prizeLadderBox;
+    @FXML public BarChart<String, Number> audienceChart;
 
+    //initialize new game
     @FXML public void initialize() {
+
         try {
             gameLogic = new GameLogic();
             lifelineService = new LifelineService();
@@ -46,7 +56,22 @@ public class GameController {
         }
     }
 
+    /**
+     * Loads the current question and answer choices, resets button styles/animations (even hides the bar chart),
+     * and highlights the active row on the prize ladder.
+     */
+
     private void loadCurrentQuestion() {
+        //stop typewriter effect so it doesnt overwrite new questions
+        stopTypewriter();
+
+        //hide and clear the ask the audience chart on every question
+        if (audienceChart != null) {
+            audienceChart.setVisible(false);
+            audienceChart.setManaged(false);
+            audienceChart.getData().clear();
+        }
+
         Question q = gameLogic.getCurrentQuestion();
         String[] choices = q.getChoices();
 
@@ -76,6 +101,13 @@ public class GameController {
             }
         }
     }
+
+    /**
+     * Evaluates the player's answer, applies correct/wrong visual feedback thru color and animation,
+     * and pauses briefly before advancing to the next question or ending the game.
+     *
+     * @param chosenIndex zero-based index (0 - 3) of the clicked answer button
+     */
 
     private void handleAnswer(int chosenIndex) {
         Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
@@ -116,6 +148,8 @@ public class GameController {
     }
 
     //animation helpers
+
+    //shakes node to indicate wrong answer
     private void shakeNode(Node node) {
         TranslateTransition shake = new TranslateTransition(Duration.millis(60), node);
         shake.setFromX(0);
@@ -126,6 +160,7 @@ public class GameController {
         shake.play();
     }
 
+    //gently pulses to indicate the row we are on
     private void startLadderPulse(Node row) {
         pulsedRow = row;
         ladderPulse = new ScaleTransition(Duration.millis(600), row);
@@ -150,6 +185,7 @@ public class GameController {
         }
     }
 
+    //reveals text char by char to simulate a phone call response
     private void typewriterEffect(String fullText) {
         stopTypewriter();
         lifelineResultLabel.setText("");
@@ -185,6 +221,7 @@ public class GameController {
     @FXML public void chooseC() {handleAnswer(2);}
     @FXML public void chooseD() {handleAnswer(3);}
 
+    //removes two wrong answers
     @FXML public void useFiftyFifty() {
         try {
             int[] hideIndices = lifelineService.useFiftyFifty(gameLogic.getCurrentQuestion());
@@ -204,7 +241,6 @@ public class GameController {
                     gameLogic.getCurrentQuestion(),
                     gameLogic.getCurrentQuestionIndex()
             );
-            lifelineResultLabel.setText(hint);
             phoneAFriendButton.setDisable(true); // so that they cannot use the button again
             stopTypewriter(); //for animation
             lifelineResultLabel.setText("Calling a friend...");
@@ -217,12 +253,29 @@ public class GameController {
         }
     }
 
+    //simulated audience percentage since there is no actual live audience
     @FXML public void useAskTheAudience() {
         try {
             String stats = lifelineService.useAskTheAudience(
                     gameLogic.getCurrentQuestion(),
                     gameLogic.getCurrentQuestionIndex()
             );
+
+            // display the audience chart
+            int[] percentages = parseAudiencePercentages(stats); //turn string to integer so that we can present in the bar chart
+            XYChart.Series<String, Number> series = new XYChart.Series<>();
+            String[] letters = {"A", "B", "C", "D"};
+            for (int i = 0; i < 4; i++) {
+                series.getData().add(new XYChart.Data<>(letters[i], percentages[i]));
+            }
+
+            if (audienceChart != null) {
+                audienceChart.getData().clear();
+                audienceChart.getData().add(series);
+                audienceChart.setVisible(true);
+                audienceChart.setManaged(true);
+            }
+
             lifelineResultLabel.setText(stats);
             asktheAudienceButton.setDisable(true);
         } catch (LifelineAlreadyUsedException e) {
@@ -230,6 +283,19 @@ public class GameController {
         }
     }
 
+    //helper function to turn stats into integers
+    private int[] parseAudiencePercentages(String stats) {
+        int[] numbers = new int[4];
+        String[] parts = stats.split("\\|");
+        for (int i = 0; i < Math.min(4, parts.length); i++) { // so that it doesnt throw an array out of bounds exception
+            String digits = parts[i].replaceAll("[^0-9]", "");
+            if (!digits.isEmpty()) {
+                numbers[i] = Integer.parseInt(digits);
+            }
+        }
+        return numbers;
+    }
+    /** swaps current question with an equally difficult question*/
     @FXML public void useSwitchQuestion() {
         try {
             Question replace = lifelineService.useSwitchQuestion(gameLogic.getCurrentQuestionIndex(), gameLogic.getBackupQuestions());
@@ -241,8 +307,10 @@ public class GameController {
         }
     }
 
+
     @FXML public void playAgain() { //resets the buttons as well so they can play again
         try {
+            stopTypewriter();
             gameLogic = new GameLogic();
             lifelineService.reset();
             fiftyfiftyButton.setDisable(false);
