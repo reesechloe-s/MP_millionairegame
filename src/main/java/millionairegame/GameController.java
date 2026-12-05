@@ -1,7 +1,8 @@
 package millionairegame;
 
-import javafx.animation.PauseTransition;
+import javafx.animation.*;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -12,6 +13,12 @@ import java.io.IOException;
 public class GameController {
     private GameLogic gameLogic;
     private LifelineService lifelineService;
+
+    //animations
+    private ScaleTransition ladderPulse;
+    private Node pulsedRow;
+    private Timeline timeline;
+    private PauseTransition callAFriendPause;
 
     //initialize all components
     @FXML public Button fiftyfiftyButton;
@@ -57,12 +64,15 @@ public class GameController {
             answerButtons[i].getStyleClass().removeAll("correct", "wrong", "locked");
         }
 
+        //pulse
+        ladderPulse();
         int prizeLadderIndex = 14 - gameLogic.getCurrentQuestionIndex();
         for (int i = 0; i < prizeLadderBox.getChildren().size(); i++) { //as long as still smaller than prize ladder
             var row = prizeLadderBox.getChildren().get(i);
             row.getStyleClass().remove("active-prize-row");
             if (i == prizeLadderIndex) {
                 row.getStyleClass().add("active-prize-row");
+                startLadderPulse(row);
             }
         }
     }
@@ -81,6 +91,7 @@ public class GameController {
         } else {
             answerButtons[chosenIndex].getStyleClass().add("wrong");
             answerButtons[gameLogic.getCurrentQuestion().getCorrectAnsIndex()].getStyleClass().add("correct");
+            shakeNode(answerButtons[chosenIndex]);
         }
 
         //create a pause transition so it doesn't run all at once
@@ -92,15 +103,81 @@ public class GameController {
                     gameLogic.advanceToNextQuestion(); // if right answer, move on to next question
                     loadCurrentQuestion();
                 } else {
+                    ladderPulse();
                     endGame(true, gameLogic.getTopPrize()); //when winner
                 }
             } else {
+                ladderPulse();
                 endGame(false, gameLogic.getSafePrize()); //when player does not reach end
             }
         });
         pause.play();
 
     }
+
+    //animation helpers
+    private void shakeNode(Node node) {
+        TranslateTransition shake = new TranslateTransition(Duration.millis(60), node);
+        shake.setFromX(0);
+        shake.setByX(8);
+        shake.setCycleCount(6);
+        shake.setAutoReverse(true);
+        shake.setOnFinished(e -> node.setTranslateX(0));
+        shake.play();
+    }
+
+    private void startLadderPulse(Node row) {
+        pulsedRow = row;
+        ladderPulse = new ScaleTransition(Duration.millis(600), row);
+        ladderPulse.setFromX(1.0);
+        ladderPulse.setFromY(1.0);
+        ladderPulse.setToX(1.04);
+        ladderPulse.setToY(1.06);
+        ladderPulse.setCycleCount(Animation.INDEFINITE);
+        ladderPulse.setAutoReverse(true);
+        ladderPulse.play();
+    }
+
+    private void ladderPulse() {
+        if (ladderPulse != null) {
+            ladderPulse.stop();
+            ladderPulse = null;
+        }
+        if (pulsedRow != null) {
+            pulsedRow.setScaleX(1.0); //reset the size of the row
+            pulsedRow.setScaleY(1.0);
+            pulsedRow = null;
+        }
+    }
+
+    private void typewriterEffect(String fullText) {
+        stopTypewriter();
+        lifelineResultLabel.setText("");
+
+        final int[] index = {0};
+        timeline = new Timeline(new KeyFrame(Duration.millis(25), e -> {
+            if (index[0] < fullText.length()) {
+                lifelineResultLabel.setText(fullText.substring(0, index[0] + 1));
+                index[0]++;
+            } else {
+                timeline.stop();
+            }
+        }));
+        timeline.setCycleCount(fullText.length());
+        timeline.play();
+    }
+
+    private void stopTypewriter() {
+        if (callAFriendPause != null) {
+            callAFriendPause.stop();
+            callAFriendPause = null;
+        }
+        if (timeline != null) {
+            timeline.stop();
+            timeline = null;
+        }
+    }
+
 
     //use helper function so that logic is not redundant
     @FXML public void chooseA() {handleAnswer(0);}
@@ -129,6 +206,12 @@ public class GameController {
             );
             lifelineResultLabel.setText(hint);
             phoneAFriendButton.setDisable(true); // so that they cannot use the button again
+            stopTypewriter(); //for animation
+            lifelineResultLabel.setText("Calling a friend...");
+            callAFriendPause = new PauseTransition(Duration.seconds(1.0));
+            callAFriendPause.setOnFinished(e -> typewriterEffect(hint));
+            callAFriendPause.play();
+
         } catch (LifelineAlreadyUsedException e) {
             lifelineResultLabel.setText(e.getMessage());
         }

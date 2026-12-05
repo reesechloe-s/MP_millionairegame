@@ -3,8 +3,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class GameLogic {
-    private final List<Question> questions;
-    private final List<Question> backupQuestions;
+    private List<Question> questions;
+    private List<Question> backupQuestions;
     private int currentQuestionIndex;
     public static final int[] PRIZE_LADDER = {100, 200, 300, 500,
                                               1000, 2000, 4000, 8000, 16000, 32000,
@@ -65,7 +65,7 @@ public class GameLogic {
         }
         return PRIZE_LADDER[currentQuestionIndex - 1];
     }
-    //helper function so it's easier to get the top prize
+    //helper function so its easier to get the top prize
     public int getTopPrize() {
         return PRIZE_LADDER[14];
     }
