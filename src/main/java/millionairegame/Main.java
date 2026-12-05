@@ -14,7 +14,6 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
-import java.io.InputStream;
 
 public class Main extends Application {
     private static final int WINDOW_WIDTH = 900;
