@@ -9,7 +9,7 @@
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" spacing="25.0" styleClass="game-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="millionairegame.StartController">
    <children>
-      <ImageView fx:id="logoImage" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="logoImage" fitHeight="243.0" fitWidth="260.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-shadow">
          <image>
             <Image url="@graphics/logo.png" />
          </image></ImageView>

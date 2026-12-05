@@ -31,6 +31,7 @@ public class EndController {
             endTitleLabel.setText("You're a Millionaire!");
         } else {
             endTitleLabel.setText("Game Over");
+            endTitleLabel.getStyleClass().add("game-over-title"); // game over design
         }
         finalPrizeLabel.setText("You won: " + CURRENCY + String.format("%,d", finalPrize)); // ex: 32000 -> "₱32,000"
     }
