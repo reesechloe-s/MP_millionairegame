@@ -9,13 +9,14 @@ import java.util.ArrayList;
  */
 
 public class GameLogic {
-    private List<Question> questions;
-    private List<Question> backupQuestions;
-    private int currentQuestionIndex;
+    private List<Question> questions; //15 question list for the current playthrough
+    private List<Question> backupQuestions; //backup question for the Switch Question lifeline
+    private int currentQuestionIndex; //tracker for current question
     //prize values as an int array
     public static final int[] PRIZE_LADDER = {100, 200, 300, 500,
                                               1000, 2000, 4000, 8000, 16000, 32000,
                                               64000, 125000, 250000, 500000, 1000000};
+
 
     /**
      * Initializes a new game by loading the main 15-question set and the 3 tier-matched backup questions.
@@ -49,7 +50,7 @@ public class GameLogic {
 
     }
 
-    //when the switch question in lifeline is used
+    //when the switch question in lifeline is used, swaps the active question without altering currentQuestionIndex
     public void replaceCurrentQuestion(Question newQuestion) {
         questions.set(currentQuestionIndex, newQuestion);
     }
@@ -72,27 +73,22 @@ public class GameLogic {
 
     }
 
-    public int getSafePrize() {
-        if (currentQuestionIndex < 5) {
-            return 0;
-        }
-        else if (currentQuestionIndex < 10) {
-            return 1000;
-        } else {
-            return 32000;
-        }
-    }
-
     /**
      * Calculates the guaranteed payout when a player answers incorrectly,
      * falling back to the last passed safe haven.
+     * @return safe haven prize amount
      */
-    public int getCurrentPrize() {
-        if (currentQuestionIndex == 0) {
-            return 0;
+    public int getSafePrize() {
+        if (currentQuestionIndex < 5) {
+            return 0; //if q1-q5 is answered incorrectly, player gets nothing
         }
-        return PRIZE_LADDER[currentQuestionIndex - 1];
+        else if (currentQuestionIndex < 10) {
+            return 1000; //got past q5 but missed q6-q10
+        } else {
+            return 32000; //cleared q10 but missed q11-q15
+        }
     }
+
     //helper function so its easier to get the top prize
     public int getTopPrize() {
         return PRIZE_LADDER[14];
