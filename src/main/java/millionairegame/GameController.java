@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
 import java.io.IOException;
+
 /**
  * Controls the main gameplay screen (Game.fxml), connecting user interactions
  * to GameLogic and LifelineService while managing UI feedback, prize ladder
@@ -19,13 +20,13 @@ import java.io.IOException;
 
 public class GameController {
     private GameLogic gameLogic;
-    private LifelineService lifelineService;
+    private LifelineService lifelineService; //to ensure that lifelines are used exactly once
 
     //animations
-    private ScaleTransition ladderPulse;
-    private Node pulsedRow;
-    private Timeline timeline;
-    private PauseTransition callAFriendPause;
+    private ScaleTransition ladderPulse; //pulse animation for the current row
+    private Node pulsedRow; // reference to the currently pulsing VBox row so its scale can be reset cleanly
+    private Timeline timeline; // char by char effect
+    private PauseTransition callAFriendPause; //delay timer used to sync lifeline reveals with audio beats
 
     //initialize all components
     @FXML public Button fiftyfiftyButton;
@@ -45,13 +46,13 @@ public class GameController {
 
     //initialize new game
     @FXML public void initialize() {
-        SoundManager.playBgm("questions.mp3");
-        updateMuteButtonText();
+        SoundManager.playBgm("questions.mp3"); //start looping background track
+        updateMuteButtonText(); //
         try {
-            gameLogic = new GameLogic();
-            lifelineService = new LifelineService();
+            gameLogic = new GameLogic(); // load and validate the 15 main questions and 3 backup questions
+            lifelineService = new LifelineService(); // instantiate lifeline state tracker
             lifelineService.reset();
-            loadCurrentQuestion();
+            loadCurrentQuestion(); // fill Q1 text, choices, and highlight the first prize row
         } catch (InvalidQuestionException e) {
             questionLabel.setText(e.getMessage());
 
@@ -84,15 +85,15 @@ public class GameController {
 
         //hide and clear the ask the audience chart on every question
         if (audienceChart != null) {
-            audienceChart.setVisible(false);
-            audienceChart.setManaged(false);
-            audienceChart.getData().clear();
+            audienceChart.setVisible(false); //hide chart from rendering
+            audienceChart.setManaged(false); // exclude chart from VBox
+            audienceChart.getData().clear(); // reset the chart
         }
 
-        Question q = gameLogic.getCurrentQuestion();
-        String[] choices = q.getChoices();
+        Question q = gameLogic.getCurrentQuestion(); // fetch active Question object for the current tier
+        String[] choices = q.getChoices(); //get choices or answer strings
 
-        questionLabel.setText("Q" + (gameLogic.getCurrentQuestionIndex() + 1) + ": " + q.getQuestionText());
+        questionLabel.setText("Q" + (gameLogic.getCurrentQuestionIndex() + 1) + ": " + q.getQuestionText()); //format for questions
         lifelineResultLabel.setText("");
 
         Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
@@ -107,13 +108,13 @@ public class GameController {
         }
 
         //pulse
-        ladderPulse();
+        ladderPulse(); //stop the previous tier's pulse and restore its default scale
         int prizeLadderIndex = 14 - gameLogic.getCurrentQuestionIndex();
         for (int i = 0; i < prizeLadderBox.getChildren().size(); i++) { //as long as still smaller than prize ladder
             var row = prizeLadderBox.getChildren().get(i);
-            row.getStyleClass().remove("active-prize-row");
+            row.getStyleClass().remove("active-prize-row"); //clear gold highlight from non-active tiers
             if (i == prizeLadderIndex) {
-                row.getStyleClass().add("active-prize-row");
+                row.getStyleClass().add("active-prize-row"); //apply CSS gold highlight to the current tier
                 startLadderPulse(row);
             }
         }
@@ -128,24 +129,25 @@ public class GameController {
 
     private void handleAnswer(int chosenIndex) {
         SoundManager.stopSfx(); // cancel any running lifeline audio/callback
-        stopTypewriter();
+        SoundManager.resumeBgm(); // ensure BGM resumes if player answered mid-lifeline pause
+        stopTypewriter(); //halt lifeline text if there is one running
 
         Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
         for (int i = 0; i < 4; i++) {
             answerButtons[i].setDisable(true); // prevent spam clicking
         }
 
-        boolean isRight = gameLogic.checkAnswer(chosenIndex);
+        boolean isRight = gameLogic.checkAnswer(chosenIndex); //compare selected index against Question's correct index
         String resultSfx;
 
         if (isRight) {
-            resultSfx = "correct.mp3";
-            answerButtons[chosenIndex].getStyleClass().add("correct");
+            resultSfx = "correct.mp3"; //sound effect
+            answerButtons[chosenIndex].getStyleClass().add("correct"); //highlight chosen button green via CSS
         } else {
             resultSfx = "wrong.mp3";
-            answerButtons[chosenIndex].getStyleClass().add("wrong");
+            answerButtons[chosenIndex].getStyleClass().add("wrong"); // highlight chosen wrong button red via CSS
             answerButtons[gameLogic.getCurrentQuestion().getCorrectAnsIndex()].getStyleClass().add("correct");
-            shakeNode(answerButtons[chosenIndex]);
+            shakeNode(answerButtons[chosenIndex]); //trigger horizontal shake feedback on the wrong button
         }
 
         // Advance only after correct.mp3 or wrong.mp3 finishes playing
@@ -165,40 +167,40 @@ public class GameController {
         });
     }
 
-    //animation helpers
+    //ANIMATION HELPERS//
 
     //shakes node to indicate wrong answer
     private void shakeNode(Node node) {
         TranslateTransition shake = new TranslateTransition(Duration.millis(60), node);
-        shake.setFromX(0);
+        shake.setFromX(0); //start at natural resting X coordinate
         shake.setByX(8);
-        shake.setCycleCount(6);
+        shake.setCycleCount(6); // 3 full back-and-forth shakes
         shake.setAutoReverse(true);
-        shake.setOnFinished(e -> node.setTranslateX(0));
+        shake.setOnFinished(e -> node.setTranslateX(0)); //guarantee button snaps cleanly back to center
         shake.play();
     }
 
     //gently pulses to indicate the row we are on
     private void startLadderPulse(Node row) {
-        pulsedRow = row;
+        pulsedRow = row; //store reference so ladderPulse() can reset this exact node later
         ladderPulse = new ScaleTransition(Duration.millis(600), row);
         ladderPulse.setFromX(1.0);
         ladderPulse.setFromY(1.0);
         ladderPulse.setToX(1.04);
         ladderPulse.setToY(1.06);
-        ladderPulse.setCycleCount(Animation.INDEFINITE);
+        ladderPulse.setCycleCount(Animation.INDEFINITE); //loop continuously while player is on this question
         ladderPulse.setAutoReverse(true);
         ladderPulse.play();
     }
 
     private void ladderPulse() {
         if (ladderPulse != null) {
-            ladderPulse.stop();
+            ladderPulse.stop(); //halt the active ScaleTransition
             ladderPulse = null;
         }
         if (pulsedRow != null) {
             pulsedRow.setScaleX(1.0); //reset the size of the row
-            pulsedRow.setScaleY(1.0);
+            pulsedRow.setScaleY(1.0); //restore vertical scale to default
             pulsedRow = null;
         }
     }
@@ -208,8 +210,8 @@ public class GameController {
         stopTypewriter();
         lifelineResultLabel.setText("");
 
-        final int[] index = {0};
-        timeline = new Timeline(new KeyFrame(Duration.millis(25), e -> {
+        final int[] index = {0}; //mutable single-element array to track character position inside lambda
+        timeline = new Timeline(new KeyFrame(Duration.millis(25), e -> { // append 1 character every 25ms
             if (index[0] < fullText.length()) {
                 lifelineResultLabel.setText(fullText.substring(0, index[0] + 1));
                 index[0]++;
@@ -251,7 +253,7 @@ public class GameController {
             callAFriendPause = new PauseTransition(Duration.seconds(0.2));
             callAFriendPause.setOnFinished(e -> {
                 Button[] answerButtons = {chooseAButton, chooseBButton, chooseCButton, chooseDButton};
-                answerButtons[hideIndices[0]].setVisible(false);
+                answerButtons[hideIndices[0]].setVisible(false); // hide eliminated choice
                 answerButtons[hideIndices[1]].setVisible(false);
             });
             callAFriendPause.play();
@@ -281,7 +283,7 @@ public class GameController {
             });
             callAFriendPause.play();
         } catch (LifelineAlreadyUsedException e) {
-            lifelineResultLabel.setText(e.getMessage());
+            lifelineResultLabel.setText(e.getMessage()); //notify user if lifeline was already spent
         }
     }
 
@@ -294,7 +296,7 @@ public class GameController {
             );
             asktheAudienceButton.setDisable(true);
             stopTypewriter();
-            lifelineResultLabel.setText("Polling the audience...");
+            lifelineResultLabel.setText("Polling the audience..."); // display suspense message during audio buildup
 
             SoundManager.pauseBgm();
             SoundManager.playSfx("ask-the-audience.mp3");
@@ -304,17 +306,17 @@ public class GameController {
             callAFriendPause.setOnFinished(e -> {
                 SoundManager.resumeBgm();
 
-                int[] percentages = parseAudiencePercentages(stats);
-                XYChart.Series<String, Number> series = new XYChart.Series<>();
+                int[] percentages = parseAudiencePercentages(stats); // extract numeric values for chart plotting
+                XYChart.Series<String, Number> series = new XYChart.Series<>(); //create new data series for the bar chart
                 String[] letters = {"A", "B", "C", "D"};
                 for (int i = 0; i < 4; i++) {
-                    series.getData().add(new XYChart.Data<>(letters[i], percentages[i]));
+                    series.getData().add(new XYChart.Data<>(letters[i], percentages[i])); //bind the choice letter to its vote percentage
                 }
 
                 if (audienceChart != null) {
-                    audienceChart.getData().clear();
-                    audienceChart.getData().add(series);
-                    audienceChart.setVisible(true);
+                    audienceChart.getData().clear(); //reset
+                    audienceChart.getData().add(series); //fill chart with the data series
+                    audienceChart.setVisible(true); //show
                     audienceChart.setManaged(true);
                 }
 
@@ -331,7 +333,7 @@ public class GameController {
         int[] numbers = new int[4];
         String[] parts = stats.split("\\|");
         for (int i = 0; i < Math.min(4, parts.length); i++) { // so that it doesnt throw an array out of bounds exception
-            String digits = parts[i].replaceAll("[^0-9]", "");
+            String digits = parts[i].replaceAll("[^0-9]", ""); // strip letters, colons, spaces, and '%' signs
             if (!digits.isEmpty()) {
                 numbers[i] = Integer.parseInt(digits);
             }
@@ -341,7 +343,7 @@ public class GameController {
     /** swaps current question with an equally difficult question*/
     @FXML public void useSwitchQuestion() {
         try {
-            Question replace = lifelineService.useSwitchQuestion(gameLogic.getCurrentQuestionIndex(), gameLogic.getBackupQuestions());
+            Question replace = lifelineService.useSwitchQuestion(gameLogic.getCurrentQuestionIndex(), gameLogic.getBackupQuestions()); //fetch tier-matched backup question
             switchQuestionButton.setDisable(true);
             stopTypewriter();
             lifelineResultLabel.setText("Switching question...");
@@ -351,7 +353,7 @@ public class GameController {
 
             callAFriendPause = new PauseTransition(Duration.seconds(0.4));
             callAFriendPause.setOnFinished(e -> {
-                gameLogic.replaceCurrentQuestion(replace);
+                gameLogic.replaceCurrentQuestion(replace); //swap question in GameLogic without changing current tier
                 loadCurrentQuestion(); //refresh
             });
             callAFriendPause.play();
@@ -367,7 +369,7 @@ public class GameController {
             stopTypewriter();
             gameLogic = new GameLogic();
             lifelineService.reset();
-            fiftyfiftyButton.setDisable(false);
+            fiftyfiftyButton.setDisable(false); //re-enable buttons
             phoneAFriendButton.setDisable(false);
             asktheAudienceButton.setDisable(false);
             switchQuestionButton.setDisable(false);
@@ -382,7 +384,7 @@ public class GameController {
     private void endGame(boolean isWinner, int finalPrize) {
         try {
             EndController endController = Main.switchScene("End.fxml");
-            endController.setResults(isWinner, finalPrize);
+            endController.setResults(isWinner, finalPrize); //pass win/loss status and final PHP winnings to EndController
         } catch (IOException e) {
             e.printStackTrace();
         }
