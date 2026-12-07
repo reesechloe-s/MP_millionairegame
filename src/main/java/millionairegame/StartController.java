@@ -6,8 +6,7 @@ import javafx.scene.control.Alert;
 import java.io.IOException;
 
 /**
- * Controller for the Start screen (Start.fxml): the title screen with the
- * "Start Game" and "How to Play" buttons.
+ * Controller for the Start screen (Start.fxml)
  */
 public class StartController {
 
@@ -25,6 +24,8 @@ public class StartController {
     @FXML
     private void howToPlay() {
         SoundManager.playSfx("click.mp3");
+
+        // Display a modal JavaFX pop-up dialog summarizing the rules and lifelines
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("How to Play");
         alert.setHeaderText("Who Wants to Be a Millionaire?");
@@ -33,6 +34,6 @@ public class StartController {
         • Wrong answer: Game over (you keep your last safe level: Q5 or Q10).
         • Lifelines (1 use each): 50:50, Phone a Friend, Ask the Audience, Switch Question.
         """);
-        alert.showAndWait();
+        alert.showAndWait(); // pauses interaction with the main screen until the player closes the dialog
     }
 }

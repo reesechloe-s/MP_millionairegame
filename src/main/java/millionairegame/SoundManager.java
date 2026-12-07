@@ -6,14 +6,21 @@ import javafx.scene.media.MediaPlayer;
 
 import java.net.URL;
 
+/**
+ * Static audio utility managing sound effects (SFX), looping background music (BGM),
+ * and mute states.
+ * Uses lightweight {@link AudioClip} instances for instant short effects (such as button clicks)
+ * and {@link MediaPlayer} for looping BGM and timed SFX that trigger post-audio callbacks.
+ */
 public class SoundManager {
 
-    private static final AudioClip CLICK_SFX = loadClip("click.mp3");
+    private static final AudioClip CLICK_SFX = loadClip("click.mp3"); // click would be audio clip
     private static AudioClip currentSfx;
     private static MediaPlayer sfxPlayer;
     private static MediaPlayer bgmPlayer;
     private static boolean muted = false;
 
+    // Prevent instantiation of static utility class
     private SoundManager() {
     }
 
@@ -43,7 +50,14 @@ public class SoundManager {
         }
     }
 
-    // Play a sound effect and trigger a callback the exact moment it finishes
+    /**
+     * Plays a sound effect and invokes a callback once playback finishes.
+     * If audio is muted or the sound file is missing, {@code onFinished} runs immediately
+     * so gameplay transitions are never blocked.
+     *
+     * @param fileName   name of the audio file inside the {@code sounds/} resource folder
+     * @param onFinished optional callback executed when the audio ends (maybe {@code null})
+     */
     public static void playTimedSfx(String fileName, Runnable onFinished) {
         if (muted) {
             if (onFinished != null) {
@@ -123,7 +137,7 @@ public class SoundManager {
         }
     }
 
-    public static boolean toggleMute() {
+    public static void toggleMute() {
         muted = !muted;
         if (bgmPlayer != null) {
             bgmPlayer.setMute(muted);
@@ -134,7 +148,6 @@ public class SoundManager {
         if (muted && currentSfx != null) {
             currentSfx.stop();
         }
-        return muted;
     }
 
     public static boolean isMuted() {

@@ -5,12 +5,12 @@ import java.util.ArrayList;
 /**
  * Manages the core state and rules of a "Who Wants to Be a Millionaire?" session,
  * including the 15-question progression, answer validation, backup question swapping,
- * and standard/safe-haven prize calculations.
+ * and standard/safe-level prize calculations.
  */
 
 public class GameLogic {
-    private List<Question> questions; //15 question list for the current playthrough
-    private List<Question> backupQuestions; //backup question for the Switch Question lifeline
+    private final List<Question> questions; //15 question list for the current playthrough
+    private final List<Question> backupQuestions; //backup question for the Switch Question lifeline
     private int currentQuestionIndex; //tracker for current question
     //prize values as an int array
     public static final int[] PRIZE_LADDER = {100, 200, 300, 500,
@@ -89,7 +89,7 @@ public class GameLogic {
         }
     }
 
-    //helper function so its easier to get the top prize
+    //helper function so it's easier to get the top prize
     public int getTopPrize() {
         return PRIZE_LADDER[14];
     }

@@ -15,6 +15,11 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 
+/**
+ * Entry for the "Who Wants to Be a Millionaire?" JavaFX application.
+ * Initializes the fixed 900x600 primary stage, loads custom fonts and the window icon,
+ * opens on Start.fxml, and provides a shared scene-switching utility for controllers.
+ */
 public class Main extends Application {
     private static final int WINDOW_WIDTH = 900;
     private static final int WINDOW_HEIGHT = 600;
@@ -44,8 +49,6 @@ public class Main extends Application {
             System.out.println("Warning: Missing window icon file.");
         }
         stage.show();
-
-
     }
 
     private void loadCustomFont(String relativePath) {
@@ -60,6 +63,14 @@ public class Main extends Application {
         }
     }
 
+    /**
+     * Replaces the current root node with a new FXML view using a brief fade-in transition.
+     *
+     * @param fxmlFile path to the target FXML file
+     * @param <T> controller type associated with the loaded FXML
+     * @return the initialized controller instance for the new scene
+     * @throws IOException if the FXML file cannot be loaded
+     */
     public static <T> T switchScene(String fxmlFile) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlFile));
         Parent root = fxmlLoader.load();
@@ -73,5 +84,9 @@ public class Main extends Application {
         fadeTransition.setToValue(1.0);
         fadeTransition.play();
         return fxmlLoader.getController();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }

@@ -15,7 +15,7 @@ import java.io.IOException;
 /**
  * Controls the main gameplay screen (Game.fxml), connecting user interactions
  * to GameLogic and LifelineService while managing UI feedback, prize ladder
- * highlighting, animations, and the Ask the Audience bar chart.
+ * highlighting, animations, sync with SoundManager, and the Ask the Audience bar chart.
  */
 
 public class GameController {
@@ -68,6 +68,7 @@ public class GameController {
         }
     }
 
+    // function to update the Mute button from "Mute" to "Unmute" and vice versa.
     private void updateMuteButtonText() {
         if (muteButton != null) {
             muteButton.setText(SoundManager.isMuted() ? "Unmute" : "Mute");
@@ -80,7 +81,7 @@ public class GameController {
      */
 
     private void loadCurrentQuestion() {
-        //stop typewriter effect so it doesnt overwrite new questions
+        //stop typewriter effect so it doesn't overwrite new questions
         stopTypewriter();
 
         //hide and clear the ask the audience chart on every question
@@ -121,7 +122,7 @@ public class GameController {
     }
 
     /**
-     * Evaluates the player's answer, applies correct/wrong visual feedback thru color and animation,
+     * Evaluates the player's answer, applies correct/wrong visual feedback via color and animation,
      * and pauses briefly before advancing to the next question or ending the game.
      *
      * @param chosenIndex zero-based index (0 - 3) of the clicked answer button
@@ -332,7 +333,7 @@ public class GameController {
     private int[] parseAudiencePercentages(String stats) {
         int[] numbers = new int[4];
         String[] parts = stats.split("\\|");
-        for (int i = 0; i < Math.min(4, parts.length); i++) { // so that it doesnt throw an array out of bounds exception
+        for (int i = 0; i < Math.min(4, parts.length); i++) { // so that it doesn't throw an array out of bounds exception
             String digits = parts[i].replaceAll("[^0-9]", ""); // strip letters, colons, spaces, and '%' signs
             if (!digits.isEmpty()) {
                 numbers[i] = Integer.parseInt(digits);

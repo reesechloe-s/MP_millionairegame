@@ -1,16 +1,24 @@
 package millionairegame;
 
+/**
+ * The immutable multiple-choice trivia question with four options and a single correct answer index
+ * Fields are private and final with defensive array copying and no setters so neither
+ * the UI controllers nor game services (like Lifeline Service)
+ * can alter a question once created
+ * We made it immutable to separate the logic from UI.
+ */
 public class Question {
     private final String questionText;
     private final String[] choices;
     private final int correctAnsIndex;
 
     /**
+     * Constructs and validates a new trivia question
      *
      * @param questionText the trivia question, cannot be empty
      * @param choices - array of exactly 4 answer options corresponding to A, B, C, D
      * @param correctAnsIndex - zero-based index of the correct answer (0 for A, and so on)
-     *
+     * @throws IllegalArgumentException if any argument is null, blank, or out of range
      */
     public Question(String questionText, String[] choices, int correctAnsIndex) {
         if (questionText == null || questionText.isBlank()) {

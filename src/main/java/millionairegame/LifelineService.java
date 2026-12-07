@@ -6,7 +6,6 @@ import java.util.Random;
 /**
  * Handles the four lifelines (50:50, Phone a Friend, Ask the Audience, Switch the Question)
  * and tracks whether each lifeline has already been used in the current game.
- * .
  * Phone a Friend and Ask the Audience are more accurate on easy questions and less accurate on hard ones.
  * Both also respect 50:50: once two choices are hidden, they never point at (or give votes to) a hidden choice.
  */
@@ -263,6 +262,14 @@ public class LifelineService {
         }
     }
 
+    /**
+     * Replaces the current question with a tier-matched backup question.
+     *
+     * @param currentQuestionIndex zero-based index of the current question (0 - 14), used to match difficulty tier
+     * @param backupQuestions list of 3 tier-matched backup questions (easy, medium, hard)
+     * @return the replacement Question for the current tier
+     * @throws LifelineAlreadyUsedException if Switch the Question has already been used
+     */
     public Question useSwitchQuestion(int currentQuestionIndex, List<Question> backupQuestions) {
         if (switchTheQuestionUsed) {
             throw new LifelineAlreadyUsedException("Switch the question has already been used.");
