@@ -24,30 +24,19 @@ To clone and run the project without version issues, make sure you have:
 
 - **Java Development Kit (JDK):** Version **21** or higher
 - **JavaFX:** Version **21** (handled automatically by Maven)
-- **Build Tool:** **Apache Maven** (or IntelliJ IDEA's bundled Maven)
+- **Build Tool:** **Apache Maven** (or IntelliJ IDEA's bundled Maven, which this project specifically used)
 - **Testing Framework:** **JUnit 5** (for the unit tests)
 
 ---
 
 ## How to Run
 
-### Option 1: Using IntelliJ IDEA (Recommended)
+### Using IntelliJ IDEA (Recommended)
 1. Clone or open the `MillionaireGame` project folder in **IntelliJ IDEA**.
 2. Let IntelliJ load `pom.xml` and download the JavaFX and JUnit dependencies.
-3. Open `src/main/java/millionairegame/Launcher.java` and click the green **Run** button next to `Launcher` (or `main`).
+3. Open `src/main/java/millionairegame/Launcher.java` and click the green **Run** button next to `Launcher.java'.
     - *Alternative:* Open the **Maven** tab on the right (`MillionaireGame` → `Plugins` → `javafx`) and double-click **`javafx:run`**.
 4. *(Optional)* To run the unit tests, right-click `src/test/java/millionairegame` and select **Run 'Tests in millionairegame'**.
-
-### Option 2: Using the Terminal (Maven)
-From the project root folder (where `pom.xml` lives), run:
-
-```bash
-# Launch the game
-mvn clean javafx:run
-
-# Run the JUnit 5 test suite
-mvn test
-```
 
 ---
 ## Credits
